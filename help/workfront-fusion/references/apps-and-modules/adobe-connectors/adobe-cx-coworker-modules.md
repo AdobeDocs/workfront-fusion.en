@@ -133,6 +133,10 @@ This module checks the task once. It does not start a new task or keep checking 
    <td> <p>Select the same connection that you used in the original <b>[!UICONTROL Run a Prompt]</b> execution.</p> </td> 
   </tr> 
   <tr> 
+   <td>[!UICONTROL Workfront instance] <i>(Optional, advanced)</i></td> 
+   <td> <p>Select the same Workfront instance that you used in the original <b>[!UICONTROL Run a Prompt]</b> execution, or map the <b>[!UICONTROL Workfront instance URL]</b> output of that execution.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
+  </tr> 
+  <tr> 
    <td>[!UICONTROL Task ID]</td> 
    <td> <p>Map the Task ID returned by <b>[!UICONTROL Run a Prompt]</b>. Keep it as text exactly as returned.</p> </td> 
   </tr> 
@@ -152,6 +156,10 @@ Each run sends the prompt once and starts a new conversation. You do not need to
   <tr> 
    <td>[!UICONTROL Connection]</td> 
    <td> <p>Select your Coworker connection. For instructions, see <a href="#connect-adobe-cx-coworker-to-workfront-fusion" class="MCXref xref">Connect Adobe CX Enterprise Coworker to Workfront Fusion</a> in this article.</p> </td> 
+  </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront instance] <i>(Optional, advanced)</i></td> 
+   <td> <p>Select the Workfront instance that you want Coworker to use. Leave this field empty to use Coworker's default context.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL User prompt]</td> 
@@ -185,6 +193,18 @@ Waiting is subject to Fusion's module timeout. If the module times out or stops,
 For longer work, turn waiting off and save the initial **[!UICONTROL Task ID]** so you can check the task later. Do not automatically run the prompt again after a timeout. The first request might already be in progress, and repeating it can duplicate changes.
 
 
+#### Workfront instance
+
+The **[!UICONTROL Workfront instance]** field lets you choose which Workfront environment Coworker uses, including the Production or Preview instances that are available to your connection. The field is an optional advanced setting in both **[!UICONTROL Run a Prompt]** and **[!UICONTROL Get Execution Status]**.
+
+* **Available instances:** The list is loaded from the selected connection's Adobe profile. Each label shows the instance name and, when it is provided, the environment (Preview, Production, or Hub).
+* **Empty field:** If you leave the field empty, Coworker uses its default context, as it did before this field was available.
+* **Mapped values:** If you map a value, use the exact HTTPS origin of the instance, without a path, query parameters, or a trailing slash.
+* **Unavailable instances:** An invalid instance, or an instance that is no longer available to the connection, causes the module to fail. The module does not silently switch to a different instance.
+
+When you check the status of a task, use the same connection and the same Workfront instance as the original **[!UICONTROL Run a Prompt]** execution. Map the **[!UICONTROL Workfront instance URL]** output of **[!UICONTROL Run a Prompt]** into **[!UICONTROL Get Execution Status]**, together with the **[!UICONTROL Task ID]**.
+
+
 ## Module output
 
 Both modules return the following information when they finish without an error.
@@ -200,6 +220,10 @@ Both modules return the following information when they finish without an error.
   <tr> 
    <td role="rowheader">[!UICONTROL Context ID]</td> 
    <td> <p>Identifies the conversation. It is not an input for continuing the conversation.</p><p>For more information, see <a href="#use-previous-answers">Use previous answers</a> in this article.</p> </td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Workfront instance URL]</td> 
+   <td> <p>The URL of the Workfront instance that the module used. Map it into <b>[!UICONTROL Get Execution Status]</b> to check the task against the same instance.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL State]</td> 
