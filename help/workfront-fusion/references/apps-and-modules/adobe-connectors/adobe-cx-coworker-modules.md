@@ -21,8 +21,6 @@ The connector provides two modules:
 
 ## Access requirements
 
-<!-- BECKY CHECK ME: This table is copied from other Fusion connector articles. The source material does not list access requirements, but says you need an Adobe account that has access to Coworker. Confirm the requirements and whether Coworker needs its own license or entitlement. -->
-
 +++ Expand to view access requirements for the functionality in this article.
 
 <table style="table-layout:auto">
@@ -133,12 +131,12 @@ This module checks the task once. It does not start a new task or keep checking 
    <td> <p>Select the same connection that you used in the original <b>[!UICONTROL Run a Prompt]</b> execution.</p> </td> 
   </tr> 
   <tr> 
-   <td>[!UICONTROL Workfront instance] <i>(Optional, advanced)</i></td> 
-   <td> <p>Select the same Workfront instance that you used in the original <b>[!UICONTROL Run a Prompt]</b> execution, or map the <b>[!UICONTROL Workfront instance URL]</b> output of that execution.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
-  </tr> 
-  <tr> 
    <td>[!UICONTROL Task ID]</td> 
    <td> <p>Map the Task ID returned by <b>[!UICONTROL Run a Prompt]</b>. Keep it as text exactly as returned.</p> </td> 
+  </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront instance] <i>(Optional, advanced)</i></td> 
+   <td> <p>Select the same Workfront instance that you used in the original <b>[!UICONTROL Run a Prompt]</b> execution, or map the <b>[!UICONTROL Workfront instance URL]</b> output of that execution.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -158,12 +156,12 @@ Each run sends the prompt once and starts a new conversation. You do not need to
    <td> <p>Select your Coworker connection. For instructions, see <a href="#connect-adobe-cx-coworker-to-workfront-fusion" class="MCXref xref">Connect Adobe CX Enterprise Coworker to Workfront Fusion</a> in this article.</p> </td> 
   </tr> 
   <tr> 
-   <td>[!UICONTROL Workfront instance] <i>(Optional, advanced)</i></td> 
-   <td> <p>Select the Workfront instance that you want Coworker to use. Leave this field empty to use Coworker's default context.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
-  </tr> 
-  <tr> 
    <td>[!UICONTROL User prompt]</td> 
    <td> <p>Enter your instruction. You can use multiple lines and map information from earlier modules.</p> </td> 
+  </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront instance] <i>(Optional, advanced)</i></td> 
+   <td> <p>Select the Workfront instance that you want Coworker to use. Leave this field empty to use Coworker's default context.</p><p>For more information, see <a href="#workfront-instance">Workfront instance</a> in this article.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Wait for completion] <i>(Optional, advanced)</i></td> 
@@ -198,7 +196,7 @@ For longer work, turn waiting off and save the initial **[!UICONTROL Task ID]** 
 The **[!UICONTROL Workfront instance]** field lets you choose which Workfront environment Coworker uses, including the Production or Preview instances that are available to your connection. The field is an optional advanced setting in both **[!UICONTROL Run a Prompt]** and **[!UICONTROL Get Execution Status]**.
 
 * **Available instances:** The list is loaded from the selected connection's Adobe profile. Each label shows the instance name and, when it is provided, the environment (Preview, Production, or Hub).
-* **Empty field:** If you leave the field empty, Coworker uses its default context, as it did before this field was available.
+* **Empty field:** If you leave the field empty, Coworker uses its default context.
 * **Mapped values:** If you map a value, use the exact HTTPS origin of the instance, without a path, query parameters, or a trailing slash.
 * **Unavailable instances:** An invalid instance, or an instance that is no longer available to the connection, causes the module to fail. The module does not silently switch to a different instance.
 
@@ -377,5 +375,3 @@ Do not run the original prompt again just to check its progress.
   </tr> 
  </tbody> 
 </table>
-
-<!-- BECKY CHECK ME: Confirm the exact module and field labels in the UI (Run a Prompt, Get Execution Status, User prompt, Wait for completion, Include raw result, Task ID, and the output item names). Also confirm that the module is listed under "Adobe CX Enterprise Coworker" in the app picker. -->
