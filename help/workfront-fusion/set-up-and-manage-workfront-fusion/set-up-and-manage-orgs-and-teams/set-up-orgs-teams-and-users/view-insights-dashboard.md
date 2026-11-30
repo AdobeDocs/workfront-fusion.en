@@ -72,8 +72,6 @@ In the Fusion Insights dashboard, you can see the following metrics.
 
    To see details for a connector, hover over its section of the chart. A window shows the connector's name, the number of operations, and its share of the total operations.
 
-<!-- BECKY CHECK ME: The request does not say which time periods the Operations by Connector widget supports, whether the selected period is controlled by a filter in the widget or by the page, or whether you can expand the widget. Confirm these details and add them if needed. -->
-
 <!--
 
 * **Executions waiting to be processed**
