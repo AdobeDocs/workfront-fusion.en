@@ -183,6 +183,7 @@ Creating a basic connection to Jira differs depending on whether you are creatin
 >[!IMPORTANT]
 >
 > To create a basic connection to Jira Cloud, you must have a Jira API token.
+>The Jira token **must** have at least the `read:jira-user` scope to create a connection.
 >For instructions on acquiring a Jira API token, see [Manage API tokens for your Atlassian account](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account) in the Atlassian documentation.
 
 
@@ -298,6 +299,11 @@ If this file does not exist, you must create it.
 ### Create a service account API token connection to Jira
 
 Use this option for a Jira service account that authenticates with an API token. In the **Connection type** field, select **Service account API token**.
+
+>[!IMPORTANT]
+>
+>The Jira token **must** have at least the `read:jira-user` scope to create a connection.
+
 
 1. In any Jira module, click **Add** next to the **Connection** field.
 1. In the **Connection type** field, select **Service account API token**.
