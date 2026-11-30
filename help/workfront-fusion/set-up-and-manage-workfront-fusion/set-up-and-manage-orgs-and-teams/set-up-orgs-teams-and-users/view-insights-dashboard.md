@@ -70,8 +70,6 @@ In the Fusion Insights dashboard, you can see the following metrics.
 * **Operations by Team**
    This ranked list shows the teams that ran the most operations over the selected period, with each team's share of the total. To filter the other widgets by a team, click the team.
 
-<!-- BECKY CHECK ME: The request does not say which time periods the Operations by Team widget supports, how many teams the list shows, how to clear the filter after you click a team, or which of the other widgets are filtered. Confirm these details and add them if needed. -->
-
 <!--
 
 * **Executions waiting to be processed**
@@ -95,6 +93,10 @@ In the Fusion Insights dashboard, you can see the following metrics.
 
 ## View the Fusion Insights Dashboard
 
+You can open the Fusion Insights Dashboard from the left navigation to view execution metrics for your entire organization, or open it from a scenario to see the **[!UICONTROL Organization Operations]** widget already filtered to that scenario and its team.
+
+### View the Fusion Insights Dashboard for the entire organization
+
 1. In Fusion, click **Insights** in the left navigation.
   
    The Dashboard opens.
@@ -108,6 +110,24 @@ In the Fusion Insights dashboard, you can see the following metrics.
 1. To change the time range of the dashboard, the Time Range field in the upper-right corner of the dashboard, then select a new time frame. The longest available time frame is 24 hours, and the shortest is 15 minutes.
 1. To refresh the charts, click the Refresh icon near the upper-right corner of the dashboard.
 1. To view a different worker pool, click the Pool field near the upper-left corner of the dashboard, then select the pool you want to view.
+
+### Open the Insights dashboard from a scenario
+
+You can open the Insights dashboard with the **[!UICONTROL Organization Operations]** widget filtered to a specific scenario and team.
+
+To go to the Insights page from a scenario:
+
+1. Open the scenario detail page:
+
+   1. Click the **[!UICONTROL Scenario]** tab in the left panel, then click a scenario you would like details on.
+
+      Or
+
+      If you are working on the scenario in the scenario editor, click the left arrow ![Exit editing arrow](assets/exit-editing-arrow.png) near the upper-left corner of the window.
+1. Click the **Reports** tab near the top of the page.
+
+   The **[!UICONTROL Organization Operations]** widget opens filtered to that scenario and team, and the page scrolls to the widget.
+   If you have removed the widget from the page, a warning with an **[!UICONTROL Add widget]** button appears instead.
 
 ## Customize the Insights dashboard
 
@@ -160,24 +180,6 @@ In the **[!UICONTROL Organization Operations]** and **[!UICONTROL Top Scenarios 
 >[!NOTE]
 >
 >The scenario filter in the Executions Log does not match on ID.
-
-## Open the Insights dashboard from a scenario
-
-You can open the Insights dashboard with the **[!UICONTROL Organization Operations]** widget filtered to a specific scenario and team.
-
-To go to the Insights page from a scenario:
-
-1. Open the scenario detail page:
-
-   1. Click the **[!UICONTROL Scenario]** tab in the left panel, then click a scenario you would like details on.
-
-      Or
-
-      If you are working on the scenario in the the scenario editor, click the left arrow ![Exit editing arrow](assets/exit-editing-arrow.png) near the upper-left corner of the window.
-      1. Click the **Reports** tab near the top of the page.
-
-* The **[!UICONTROL Organization Operations]** widget opens filtered to that scenario and team, and the page scrolls to the widget.
-* If you have removed the widget from the page, a warning with an **[!UICONTROL Add widget]** button appears instead.
 
 ## Use dark mode
 
