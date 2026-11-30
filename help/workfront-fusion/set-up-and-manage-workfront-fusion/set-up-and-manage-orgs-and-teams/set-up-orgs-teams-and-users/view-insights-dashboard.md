@@ -67,6 +67,12 @@ In the Fusion Insights dashboard, you can see the following metrics.
    This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year.
 * **Top scenarios by operations**
    This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+* **Operations by Connector**
+   This donut chart shows which connectors run most of your organization's operations over the selected period. The top eight connectors are listed individually, and the rest are grouped as **Other**.
+
+   To see details for a connector, hover over its section of the chart. A window shows the connector's name, the number of operations, and its share of the total operations.
+
+<!-- BECKY CHECK ME: The request does not say which time periods the Operations by Connector widget supports, whether the selected period is controlled by a filter in the widget or by the page, or whether you can expand the widget. Confirm these details and add them if needed. -->
 
 <!--
 
