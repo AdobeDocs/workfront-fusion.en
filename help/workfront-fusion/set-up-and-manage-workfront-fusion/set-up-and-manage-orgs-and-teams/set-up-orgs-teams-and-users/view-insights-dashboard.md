@@ -67,6 +67,10 @@ In the Fusion Insights dashboard, you can see the following metrics.
    This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year.
 * **Top scenarios by operations**
    This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+* **Operations by Team**
+   This ranked list shows the teams that ran the most operations over the selected period, with each team's share of the total. To filter the other widgets by a team, click the team.
+
+<!-- BECKY CHECK ME: The request does not say which time periods the Operations by Team widget supports, how many teams the list shows, how to clear the filter after you click a team, or which of the other widgets are filtered. Confirm these details and add them if needed. -->
 
 <!--
 
