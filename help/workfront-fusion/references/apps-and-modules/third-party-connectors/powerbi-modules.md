@@ -87,6 +87,122 @@ The Microsoft Power BI connector uses the following:
  </tbody> 
  </table>
 
+## Connect [!DNL Power BI] to Workfront Fusion {#connect-power-bi-to-workfront-fusion}
+
+* [Connect Power BI to Workfront Fusion using a personal account](#connect-power-bi-to-workfront-fusion-using-a-personal-account)
+* [Connect Power BI to Workfront Fusion using a service principal](#connect-power-bi-to-workfront-fusion-using-a-service-principal)
+
+### Connect Power BI to Workfront Fusion using a personal account
+
+For instructions about connecting your [!DNL Power BI] account to Workfront Fusion with a personal account, see [Create a connection to Adobe Workfront Fusion - Basic instructions](/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md).
+
+### Connect Power BI to Workfront Fusion using a service principal
+
+You can create a connection that uses a service principal (an Application API connection) instead of a personal account. This is useful when you want the connection to run as an application or service identity rather than a specific person. This may be useful so the integration doesn't break if, for example, that person leaves the company or changes their password.
+
++++ Expand to view instructions for connecting Power BI to Adobe Workfront Fusion using a service principal.
+
+>[!IMPORTANT]
+>
+>This connection type is available for all [!DNL Power BI] modules except the modules in the [Apps](#apps) category. The Apps modules do not support service principal authentication. To use them, create a connection with a personal account.
+
+* [Prerequisites to connecting Power BI to Workfront Fusion using a service principal](#prerequisites-to-connecting-power-bi-to-workfront-fusion-using-a-service-principal)
+* [Create the app registration in Microsoft Entra ID](#create-the-app-registration-in-microsoft-entra-id-service-principal)
+* [Create a client secret](#create-a-client-secret-service-principal)
+* [Collect your connection details](#collect-your-connection-details-service-principal)
+* [Give the service principal access to Power BI](#give-the-service-principal-access-to-power-bi)
+* [Create the connection](#create-the-connection-service-principal)
+
+#### Prerequisites to connecting Power BI to Workfront Fusion using a service principal
+
+To create this connection, you need the following:
+
+* **Global Administrator** or **Application Administrator** access in Microsoft Entra ID, to register the app. If you do not have this access, ask someone on your IT or identity team to complete that step for you.
+* Administrator access to Power BI, to give the service principal access to your Power BI content. This is often a different person than the person that manages Microsoft Entra ID.
+
+#### Create the app registration in Microsoft Entra ID (Service principal) {#create-the-app-registration-in-microsoft-entra-id-service-principal}
+
+1. Sign in to the [!DNL Microsoft Entra] admin center.
+1. Go to **[!UICONTROL App registrations]** > **[!UICONTROL New registration]**.
+1. Give the app a clear, recognizable name. For example, `Workfront Fusion Power BI Integration`.
+1. Leave **[!UICONTROL Redirect URI]** blank. This connection does not involve anyone signing in through a browser.
+1. Select **[!UICONTROL Register]**.
+1. Continue to [Create a client secret](#create-a-client-secret-service-principal).
+
+#### Create a client secret {#create-a-client-secret-service-principal}
+
+1. In your new app registration, go to **[!UICONTROL Certificates & secrets]**.
+1. Select **[!UICONTROL New client secret]**, add a description, and choose an expiry period.
+1. Select **[!UICONTROL Add]**.
+1. Copy the secret's **[!UICONTROL Value]** immediately. It is displayed only once. If you navigate away before copying it, you must create a new one.
+1. Continue to [Collect your connection details](#collect-your-connection-details-service-principal).
+
+#### Collect your connection details (Service principal) {#collect-your-connection-details-service-principal}
+
+1. From the app registration's **[!UICONTROL Overview]** page, note the following values. You enter these when creating the connection in the module.
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Tenant ID]</td>
+      <td>On the Overview page, labeled <b>Directory (tenant) ID</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>On the Overview page, labeled <b>Application (client) ID</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client Secret]</td>
+      <td>The value you copied in <a href="#create-a-client-secret-service-principal" class="MCXref xref">Create a client secret</a>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Continue to [Give the service principal access to Power BI](#give-the-service-principal-access-to-power-bi).
+
+#### Give the service principal access to Power BI
+
+Registering the app in Microsoft Entra ID only creates its identity. It does not yet give the app any access to your [!DNL Power BI] data. You grant that access in [!DNL Power BI].
+
+For instructions, see the Power BI documentation.
+
+#### Create the connection {#create-the-connection-service-principal}
+
+1. In a [!DNL Power BI] module, click **[!UICONTROL Add]** next to the [!UICONTROL Connection] field to open the **[!UICONTROL Create a connection]** box.
+1. In the [!UICONTROL Connection type] field, select **[!UICONTROL Microsoft Power BI (Application API)]**.
+1. Fill out the following fields:
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Connection name]</td>
+      <td>Enter a name for the connection that you are creating.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Tenant ID]</td>
+      <td>Enter the <b>Directory (tenant) ID</b> from the app registration's Overview page.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>Enter the <b>Application (client) ID</b> from the app registration's Overview page.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client Secret]</td>
+      <td>Enter the client secret value you copied in <a href="#create-a-client-secret-service-principal" class="MCXref xref">Create a client secret</a>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Click **[!UICONTROL Continue]** to save the connection and return to the module.
+
+   If everything is set up correctly, the connection validates successfully.
+
++++
+
 ## [!DNL Power BI] modules and their fields
 
 When you configure [!DNL Power BI], Workfront Fusion displays the fields listed below. Along with these, additional fields might display, depending on factors such as your access level in the app or service. A bold title in a module indicates a required field.
@@ -795,6 +911,10 @@ This action module refreshes a specified dataset.
 </table>
 
 ### Apps
+
+>[!NOTE]
+>
+>The Apps modules do not support the service principal connection type. For more information, see [Connect Power BI to Workfront Fusion using a service principal](#connect-power-bi-to-workfront-fusion-using-a-service-principal).
 
 * [Get an App](#get-an-app)
 * [Get an App's Dashboard](#get-an-apps-dashboard)
