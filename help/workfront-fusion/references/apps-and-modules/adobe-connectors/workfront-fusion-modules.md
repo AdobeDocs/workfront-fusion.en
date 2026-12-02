@@ -116,7 +116,7 @@ This trigger module starts a scenario when Workfront Fusion records are created,
   </tr> 
   <tr> 
    <td role="rowheader">Watch</td> 
-   <td>Select the type of change that you want the module to watch for.</td> 
+   <td><p>Select the type of change that you want the module to watch for:</p><ul><li><b>New records only</b>: Start the scenario when a record is created.</li><li><b>Updated records only</b>: Start the scenario when an existing record is updated.</li><li><b>New and updated records</b>: Start the scenario when a record is created or updated.</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader">Record type</td> 
