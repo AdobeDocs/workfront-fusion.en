@@ -64,15 +64,19 @@ In the Fusion Insights dashboard, you can see the following metrics.
 * **Failed Executions Logs**
    This table lists every failed or warning scenario execution across your organization, so you can find and troubleshoot problem runs without leaving the dashboard.
 * **Organization Operations**
-   This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year.
-* **Top scenarios by operations**
-   This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
-* **Operations by Team**
-   This ranked list shows the teams that ran the most operations over the selected period, with each team's share of the total. To filter the other widgets by a team, click the team.
+   This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year. 
 * **Operations by Connector**
-   This donut chart shows which connectors run most of your organization's operations over the selected period. The top eight connectors are listed individually, and the rest are grouped as **Other**.
+   This donut chart shows which connectors run most of your organization's operations  in the last week, month, or year. The top eight connectors are listed individually, and the rest are grouped as **Other**.
 
    To see details for a connector, hover over its section of the chart. A window shows the connector's name, the number of operations, and its share of the total operations.
+* **Operations by Team**
+   This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, click the team.
+* **Top scenarios by operations**
+   This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+
+>[!NOTE]
+>
+>The timeframe selected at the top of the Operations sections applies to all the metrics in that section.
 
 <!--
 
