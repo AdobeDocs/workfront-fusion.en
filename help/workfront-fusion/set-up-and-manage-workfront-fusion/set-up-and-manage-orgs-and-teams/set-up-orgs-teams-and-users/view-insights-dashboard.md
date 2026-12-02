@@ -64,13 +64,19 @@ In the Fusion Insights dashboard, you can see the following metrics.
 * **Failed Executions Logs**
    This table lists every failed or warning scenario execution across your organization, so you can find and troubleshoot problem runs without leaving the dashboard.
 * **Organization Operations**
-   This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year.
-* **Top scenarios by operations**
-   This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+   This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year. 
 * **Operations by Connector**
-   This donut chart shows which connectors run most of your organization's operations over the selected period. The top eight connectors are listed individually, and the rest are grouped as **Other**.
+   This donut chart shows which connectors run most of your organization's operations  in the last week, month, or year. The top eight connectors are listed individually, and the rest are grouped as **Other**.
 
    To see details for a connector, hover over its section of the chart. A window shows the connector's name, the number of operations, and its share of the total operations.
+* **Operations by Team**
+   This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, click the team.
+* **Top scenarios by operations**
+   This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+
+>[!NOTE]
+>
+>The timeframe selected at the top of the Operations sections applies to all the metrics in that section.
 
 <!--
 
@@ -95,6 +101,10 @@ In the Fusion Insights dashboard, you can see the following metrics.
 
 ## View the Fusion Insights Dashboard
 
+You can open the Fusion Insights Dashboard from the left navigation to view execution metrics for your entire organization, or open it from a scenario to see the **[!UICONTROL Organization Operations]** widget already filtered to that scenario and its team.
+
+### View the Fusion Insights Dashboard for the entire organization
+
 1. In Fusion, click **Insights** in the left navigation.
   
    The Dashboard opens.
@@ -108,6 +118,24 @@ In the Fusion Insights dashboard, you can see the following metrics.
 1. To change the time range of the dashboard, the Time Range field in the upper-right corner of the dashboard, then select a new time frame. The longest available time frame is 24 hours, and the shortest is 15 minutes.
 1. To refresh the charts, click the Refresh icon near the upper-right corner of the dashboard.
 1. To view a different worker pool, click the Pool field near the upper-left corner of the dashboard, then select the pool you want to view.
+
+### Open the Insights dashboard from a scenario
+
+You can open the Insights dashboard with the **[!UICONTROL Organization Operations]** widget filtered to a specific scenario and team.
+
+To go to the Insights page from a scenario:
+
+1. Open the scenario detail page:
+
+   1. Click the **[!UICONTROL Scenario]** tab in the left panel, then click a scenario you would like details on.
+
+      Or
+
+      If you are working on the scenario in the scenario editor, click the left arrow ![Exit editing arrow](assets/exit-editing-arrow.png) near the upper-left corner of the window.
+1. Click the **Reports** tab near the top of the page.
+
+   The **[!UICONTROL Organization Operations]** widget opens filtered to that scenario and team, and the page scrolls to the widget.
+   If you have removed the widget from the page, a warning with an **[!UICONTROL Add widget]** button appears instead.
 
 ## Customize the Insights dashboard
 
@@ -160,24 +188,6 @@ In the **[!UICONTROL Organization Operations]** and **[!UICONTROL Top Scenarios 
 >[!NOTE]
 >
 >The scenario filter in the Executions Log does not match on ID.
-
-## Open the Insights dashboard from a scenario
-
-You can open the Insights dashboard with the **[!UICONTROL Organization Operations]** widget filtered to a specific scenario and team.
-
-To go to the Insights page from a scenario:
-
-1. Open the scenario detail page:
-
-   1. Click the **[!UICONTROL Scenario]** tab in the left panel, then click a scenario you would like details on.
-
-      Or
-
-      If you are working on the scenario in the the scenario editor, click the left arrow ![Exit editing arrow](assets/exit-editing-arrow.png) near the upper-left corner of the window.
-      1. Click the **Reports** tab near the top of the page.
-
-* The **[!UICONTROL Organization Operations]** widget opens filtered to that scenario and team, and the page scrolls to the widget.
-* If you have removed the widget from the page, a warning with an **[!UICONTROL Add widget]** button appears instead.
 
 ## Use dark mode
 
