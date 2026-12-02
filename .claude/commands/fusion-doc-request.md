@@ -5,6 +5,8 @@ description: Handle a Fusion documentation request from the #fusion-documentatio
 
 # Fusion Documentation Request
 
+This is a command (`.claude/commands/fusion-doc-request.md`), not a skill. When the user points to it, read this file and follow it directly.
+
 Handles the recurring "New documentation request from {person}" pattern posted in the `#fusion-documentation` Slack channel: read the request, update the docs, then create a tracking task on the same Workfront custom form used for every prior request of this kind.
 
 This is a different workflow from the `fusion-release-notes` skill. This skill updates a reference article and creates a Workfront task; it does not create or update a weekly Fusion release note page in this repo, even if the request says "Needs announcement: Yes". Only use `fusion-release-notes` if the user separately asks for a weekly release note.
@@ -27,6 +29,8 @@ The request template has these fields - extract each one:
 
 If the request links to a Confluence wiki page with the full spec, fetch it (`get_wiki_content`) before writing documentation. Don't rely on the Slack summary alone for technical details (exact field names, steps, UI labels) - pull those from the wiki spec when one is linked.
 
+If the request says the feature works the same way as, or should be documented like, other existing features (for example, "same as the Application API connection for Azure DevOps and SharePoint"), read those sibling articles on the branch and model the new documentation on them. Do not go to the wiki for this; the wiki connector may be unavailable (401).
+
 If the request instead links to a non-Confluence secondary source (e.g. an Experience League Community post, a support article, an AI-generated summary) rather than an authoritative spec, you may use it to fill in technical detail the Slack text lacks, but treat it as lower-confidence than the Slack request itself. Where it conflicts with or adds to the Slack text (a different name for the same button/field, a detail not mentioned in Slack at all), don't silently pick one - write the doc using the Slack request's wording as the primary source, and flag the discrepancy inline with an HTML comment (e.g. `<!-- BECKY CHECK ME: Slack calls this "Activate," but the linked community post calls it "Reactivate" - confirm against the live UI. -->`) per the guidance in Step 3.
 
 ## Step 2: Create a branch for the request
@@ -37,9 +41,9 @@ If the user has already created and named the branch, use it instead of creating
 
 Name the branch `becky-{short-kebab-case-description}`, derived from the **Feature Title** - the first word must be `becky`, matching this repo's existing branch convention (e.g. `becky-webhook-update`, `becky-storage-beta-sos`). Keep it short - a few words, not the full title verbatim.
 
-If the working tree isn't clean (uncommitted changes from unrelated work), stop and tell the user rather than branching over it.
+If the working tree isn't clean (uncommitted changes from unrelated work), stop and tell the user rather than branching over it. On Windows, line-ending differences can make nearly every file appear modified in `git status`. Check for real changes with `git diff --ignore-cr-at-eol --stat` before deciding the tree is unclean, and don't treat line-ending noise as unrelated work.
 
-This skill creates and commits to the branch, but does not push it or open a pull request - leave that to the user unless they separately ask you to.
+This skill never commits, pushes, or opens a pull request. The user reviews the changes and does all of that themselves.
 
 ## Step 3: Update the documentation
 
@@ -51,7 +55,9 @@ Find the relevant existing article(s) in this repo (grep for related module name
   - The master navigation file for the product area (e.g. `help/workfront-fusion/TOC.md`) - this is what actually drives the published nav tree.
   - Any in-content sub-index/landing page that also links to articles of this kind (e.g. `apps-and-modules-toc.md` for a new connector modules page).
   Check both explicitly and confirm the new entry sits in the same list, at the same nesting level, as its closest sibling articles in each file - don't assume adding it to one covers the other.
-* Leave the doc changes uncommitted on the branch. Do not run `git commit` (or `git add`) as part of this skill - the user commits when they're ready, after reviewing the changes. Only commit if the user explicitly asks you to.
+* Leave the doc changes uncommitted on the branch. Never run `git commit` or `git add`, even if asked mid-task to "finish up" - the user commits after reviewing the changes.
+* Existing articles in this repo use CRLF line endings. When editing one, preserve CRLF. The `Edit` tool can fail to match multi-line text in CRLF files, so make the change with a script (for example Python, reading and writing bytes and converting `\n` to `\r\n`) and confirm afterward with `git diff --ignore-cr-at-eol --stat` that only the intended lines changed.
+* If the user shares a screenshot of the UI, such as a connection dialog, use it to confirm exact labels and fields and to resolve open `BECKY CHECK ME` flags. It is reference material only and does not go into the article.
 
 ## Step 4: Create the Workfront task
 
@@ -88,6 +94,8 @@ The `description` field has a hard 4000-character limit. If the complete Slack m
 1. Create the task first with a short `description` instead: Feature Title, Expected release date, Needs announcement, a one-line summary of the request, a note that the full request text is posted as the first comment on the task, and the Slack thread link.
 1. Then post the complete, verbatim Slack message text (all template fields, not a paraphrase) as a comment on the newly created task, via `comment-stream_create_comment` (`objectCode` `task`, `objectID` the new task's ID) - this tool has no comparable length limit. Include both `content` (plain text) and `contentHTML` (structured with headings/lists, not just bare `<p>` tags).
 
+Release note wording for the `DE:Release notes` field: start the description with the user benefit, in the form "To {benefit}, we've {change}." For example, "To keep your integrations from breaking when a person leaves your company, we've added ...".
+
 Release note format for the `DE:Release notes` field. Always start with `***FUSION***` on its own line, then a blank line, then the title - this marks the note as belonging to Fusion (as opposed to core Workfront) at a glance:
 
 ```markdown
@@ -106,7 +114,7 @@ Before the create call, call `read_workflow_docs` with `workfront://tools/create
 
 Report plainly:
 
-* The branch you created (committed locally, not pushed, and no pull request opened - per Step 2).
+* The branch you worked on (nothing committed, pushed, or opened as a pull request - per Step 2).
 * Which doc file(s) you changed and what you added.
 * That the changed articles are listed in the task's `Articles to update` field.
 * The branch name you entered in the task's `Documentation Branch` field.
