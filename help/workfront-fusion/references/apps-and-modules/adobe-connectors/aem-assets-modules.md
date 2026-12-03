@@ -111,11 +111,19 @@ To create a connection for your Adobe Experience Manager Assets modules:
 
       This configuration requires a username and password.
 
+   * **AEM Assets Server-to-Server**
+
+      This configuration requires OAuth Server-to-Server credentials from the AEM Developer Console.
+
+      <!-- BECKY CHECK ME: The request lists three connection types (Basic, AEM Assets as a Cloud Service, and Server-to-Server), but this article only documented two. Confirm the exact connection type label shown in the Connection type field, and whether Server-to-Server is a separate type from AEM Assets as a Cloud Service. -->
+
 3. Fill in the fields for the type of connection that you are creating.
 
    For AEM Assets as a Cloud Service, see [Configure the connection for AEM Assets as a Cloud Service](#configure-the-connection-for-aem-assets-as-a-cloud-service).
 
    For AEM Assets Basic (Adobe Managed Services), see [Configure the connection for AEM Assets Basic](#configure-the-connection-for-aemassets-basic-adobe-managed-services).
+
+   For AEM Assets Server-to-Server, see [Configure the connection for AEM Assets Server-to-Server](#configure-the-connection-for-aem-assets-server-to-server).
 
 4. Click **Continue** to save the connection and return to the module.
 
@@ -183,6 +191,10 @@ To create a connection for your Adobe Experience Manager Assets modules:
                   <td role="rowheader">Authentication URL</td>
                   <td>Enter authentication URL for this account.</td>
               </tr>
+              <tr>
+                  <td role="rowheader">Trusted CA certificate (PEM)</td>
+                  <td>Optional. Click <b>Show advanced settings</b> to display this field. Use it if your Adobe Experience Manager server uses a certificate from a private certificate authority or a self-signed certificate. For instructions, see <a href="#trusted-ca-certificate-pem">Trusted CA certificate (PEM)</a>.</td>
+              </tr>
           </tbody>
       </table>
 
@@ -211,8 +223,99 @@ To create a connection for your Adobe Experience Manager Assets modules:
                 <td role="rowheader">Password</td>
                 <td>Enter the password for the AEM Assets account that this connection uses.</td>
             </tr>
+            <tr>
+                <td role="rowheader">Trusted CA certificate (PEM)</td>
+                <td>Optional. Click <b>Show advanced settings</b> to display this field. Use it if your Adobe Experience Manager server uses a certificate from a private certificate authority or a self-signed certificate. For instructions, see <a href="#trusted-ca-certificate-pem">Trusted CA certificate (PEM)</a>.</td>
+            </tr>
         </tbody>
     </table>
+
+### Configure the connection for AEM Assets Server-to-Server {#configure-the-connection-for-aem-assets-server-to-server}
+
+You can use the Server-to-Server connection in the following modules:
+
+* [Complete upload](#complete-upload)
+* [Copy a folder or asset](#copy-a-folder-or-asset)
+* [Create a record](#create-a-record)
+* [Delete a folder, asset, or rendition](#delete-a-folder-asset-or-rendition)
+* [Get a folder listing](#get-a-folder-listing)
+* [Get presigned storage](#get-presigned-storage)
+* [Initiate upload](#initiate-upload)
+* [Move a folder or asset](#move-a-folder-or-asset)
+* [Update a record](#update-a-record)
+* [Upload an asset](#upload-an-asset)
+
+<!-- BECKY CHECK ME: The request names these modules as Copy a Folder or Asset, Create a Record, Delete a Record, Get Folder Listing, Move a Record, Update a Record, Upload an Asset, Initiate Upload, Complete Upload, and Get Presigned Storage. I matched Delete a Record to "Delete a folder, asset, or rendition" and Move a Record to "Move a folder or asset" based on the module names in this article. Confirm those two matches against the live UI. -->
+
+>[!NOTE]
+>
+>Selecting the Server-to-Server connection in a module does not grant additional AEM permissions. The technical account still needs access to the relevant environment, folders, and operations.
+
+<table style="table-layout:auto"> 
+        <col/>
+        <col/>
+        <tbody>
+            <tr>
+                <td role="rowheader">Connection name</td>
+                <td>Enter a name for this connection.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Instance URL without a trailing slash</td>
+                <td>Enter the URL for your Adobe Experience Manager instance. Do not include a slash <code>/</code> at the end of the URL.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Account details fill options</td>
+                <td>
+                    <p>Select how you want to provide your credentials:</p>
+                    <ul>
+                        <li><p><b>Provide JSON</b>: Paste the credentials as JSON.</p></li>
+                        <li><p><b>Enter manually</b>: Enter each value in its own field.</p></li>
+                    </ul>
+                    <p>Existing connections that you configured manually continue to work.</p>
+                </td>
+            </tr>
+            <tr>
+                <td role="rowheader">Technical account details in JSON format</td>
+                <td>
+                    <p>If providing JSON, paste the OAuth Server-to-Server credentials that you downloaded from the AEM Developer Console when you created the client secret. Workfront Fusion accepts the raw JSON, or JSON wrapped in an <code>integration</code> object.</p>
+                    <p>The JSON must contain the following:</p>
+                    <ul>
+                        <li><p>The IMS endpoint hostname</p></li>
+                        <li><p>The OAuth scopes</p></li>
+                        <li><p>The technical account client ID</p></li>
+                        <li><p>The client secret value. Use the value, not the secret's ID.</p></li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td role="rowheader">Manual entry fields</td>
+                <td>If entering details manually, enter the IMS endpoint hostname, OAuth scopes, technical account client ID, and client secret value from the AEM Developer Console. Enter the client secret value, not its ID.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Trusted CA certificate (PEM)</td>
+                <td>Optional. Click <b>Show advanced settings</b> to display this field. Use it if your Adobe Experience Manager server uses a certificate from a private certificate authority or a self-signed certificate. For instructions, see <a href="#trusted-ca-certificate-pem">Trusted CA certificate (PEM)</a>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+<!-- BECKY CHECK ME: The request describes the JSON option and the required contents, but does not give the exact labels of the manual entry fields. Confirm the field labels in the Server-to-Server connection and replace "Manual entry fields" with one row per field. Also confirm that the Server-to-Server connection does not display the fields used by the AEM Assets as a Cloud Service connection (Technical account ID, Org ID, Meta Scopes, Private key, Authentication URL). -->
+
+### Trusted CA certificate (PEM) {#trusted-ca-certificate-pem}
+
+The AEM Assets as a Cloud Service, AEM Assets Basic (Adobe Managed Services), and AEM Assets Server-to-Server connections each have an optional advanced field, **Trusted CA certificate (PEM)**. It lets you trust a private certificate authority or a self-signed AEM server certificate. This is mainly useful if you use an on-premises Adobe Experience Manager server.
+
+<!-- BECKY CHECK ME: The request says this is an "advanced field". Confirm that it appears after clicking Show advanced settings in each of the three connection types, as written in the field tables above. -->
+
+To use this field:
+
+* Paste the complete public PEM certificate, including its `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+* To trust more than one certificate, such as a root CA and an intermediate CA, paste them together in the same field.
+* Never provide a private key.
+* If your server uses a normally publicly trusted certificate, leave the field empty.
+
+>[!NOTE]
+>
+>Certificate verification remains enabled. The server certificate must be valid, unexpired, and match the hostname in the Instance URL. Providing a certificate does not bypass network allowlisting, authentication, or AEM permissions.
 
 
 ## Adobe Experience Manager Assets modules and their fields
