@@ -70,9 +70,24 @@ In the Fusion Insights dashboard, you can see the following metrics.
 
    To see details for a connector, hover over its section of the chart. A window shows the connector's name, the number of operations, and its share of the total operations.
 * **Operations by Team**
-   This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, click the team.
+   This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, including the **Webhook queues** widget, click the team.
 * **Top scenarios by operations**
    This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+* **Webhook queues**
+   This widget shows which of your webhooks have events waiting to be processed, so you can spot a backlog before events are delayed or lost.
+
+   * The widget lists only webhooks that have a queue, largest first. Each row shows the scenario name, with the webhook name underneath. To open the scenario or webhook, click the name.
+   * Each bar shows the queue's share of your organization's limit, labeled `queued / limit – percent`. The color of the bar shows how full the queue is:
+
+     * Blue: The queue is at a normal level.
+     * Orange, with a **[!UICONTROL High]** badge: The queue is at 50% or more of the limit.
+     * Red, with a **[!UICONTROL Near limit]** badge: The queue is at 80% or more of the limit.
+
+   * A **[!UICONTROL Disabled]** badge means events are waiting, but nothing is processing them.
+   * The widget shows the webhooks for one team at a time. To choose the team, use the team picker in the Resources header. When you click a team in the **Operations by Team** widget, that team is also selected in this widget.
+   * The list loads more webhooks as you scroll. If no events are waiting, the widget displays "No queued events". If the widget cannot load, it displays "Couldn't load webhook queues". To update the widget, click **[!UICONTROL Refresh]**.
+
+   <!-- BECKY CHECK ME: The request refers to "the team picker in the Resources header", but this article does not describe a Resources section or header. Confirm the exact name and location of that header and picker in the live UI. Also confirm whether the Refresh button in the request is the widget's own Refresh button or the page-level Refresh button described under "Refresh the Insights dashboard". -->
 
 >[!NOTE]
 >
