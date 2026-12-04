@@ -107,21 +107,19 @@ To create a connection for your Adobe Experience Manager Assets modules:
 
       This configuration requires information from the Adobe Admin Console.
 
-   * **AEM Assets Basic (Adobe Managed Services)**
+   * **AEM Assets Basic**
 
-      This configuration requires a username and password.
+      This configuration is for Adobe Managed Services and requires a username and password.
 
    * **AEM Assets Server-to-Server**
 
       This configuration requires OAuth Server-to-Server credentials from the AEM Developer Console.
 
-      <!-- BECKY CHECK ME: The request lists three connection types (Basic, AEM Assets as a Cloud Service, and Server-to-Server), but this article only documented two. Confirm the exact connection type label shown in the Connection type field, and whether Server-to-Server is a separate type from AEM Assets as a Cloud Service. -->
-
 3. Fill in the fields for the type of connection that you are creating.
 
    For AEM Assets as a Cloud Service, see [Configure the connection for AEM Assets as a Cloud Service](#configure-the-connection-for-aem-assets-as-a-cloud-service).
 
-   For AEM Assets Basic (Adobe Managed Services), see [Configure the connection for AEM Assets Basic](#configure-the-connection-for-aemassets-basic-adobe-managed-services).
+   For AEM Assets Basic, see [Configure the connection for AEM Assets Basic](#configure-the-connection-for-aemassets-basic-adobe-managed-services).
 
    For AEM Assets Server-to-Server, see [Configure the connection for AEM Assets Server-to-Server](#configure-the-connection-for-aem-assets-server-to-server).
 
@@ -234,18 +232,16 @@ To create a connection for your Adobe Experience Manager Assets modules:
 
 You can use the Server-to-Server connection in the following modules:
 
-* [Complete upload](#complete-upload)
-* [Copy a folder or asset](#copy-a-folder-or-asset)
-* [Create a record](#create-a-record)
-* [Delete a folder, asset, or rendition](#delete-a-folder-asset-or-rendition)
-* [Get a folder listing](#get-a-folder-listing)
-* [Get presigned storage](#get-presigned-storage)
-* [Initiate upload](#initiate-upload)
-* [Move a folder or asset](#move-a-folder-or-asset)
-* [Update a record](#update-a-record)
-* [Upload an asset](#upload-an-asset)
-
-<!-- BECKY CHECK ME: The request names these modules as Copy a Folder or Asset, Create a Record, Delete a Record, Get Folder Listing, Move a Record, Update a Record, Upload an Asset, Initiate Upload, Complete Upload, and Get Presigned Storage. I matched Delete a Record to "Delete a folder, asset, or rendition" and Move a Record to "Move a folder or asset" based on the module names in this article. Confirm those two matches against the live UI. -->
+* Complete upload
+* Copy a folder or asset
+* Create a record
+* Delete a folder, asset, or rendition
+* Get a folder listing
+* Get presigned storage
+* Initiate upload
+* Move a folder or asset
+* Update a record
+* Upload an asset
 
 >[!NOTE]
 >
@@ -288,8 +284,16 @@ You can use the Server-to-Server connection in the following modules:
                 </td>
             </tr>
             <tr>
-                <td role="rowheader">Manual entry fields</td>
-                <td>If entering details manually, enter the IMS endpoint hostname, OAuth scopes, technical account client ID, and client secret value from the AEM Developer Console. Enter the client secret value, not its ID.</td>
+                <td role="rowheader">Client ID</td>
+                <td>If entering details manually, enter the technical account client ID from the AEM Developer Console.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Client Secret</td>
+                <td>If entering details manually, enter the client secret value from the AEM Developer Console. Enter the value, not the secret's ID.</td>
+            </tr>
+            <tr>
+                <td role="rowheader">Scopes</td>
+                <td>If entering details manually, enter the OAuth scopes for the connection.</td>
             </tr>
             <tr>
                 <td role="rowheader">Trusted CA certificate (PEM)</td>
@@ -298,13 +302,9 @@ You can use the Server-to-Server connection in the following modules:
         </tbody>
     </table>
 
-<!-- BECKY CHECK ME: The request describes the JSON option and the required contents, but does not give the exact labels of the manual entry fields. Confirm the field labels in the Server-to-Server connection and replace "Manual entry fields" with one row per field. Also confirm that the Server-to-Server connection does not display the fields used by the AEM Assets as a Cloud Service connection (Technical account ID, Org ID, Meta Scopes, Private key, Authentication URL). -->
-
 ### Trusted CA certificate (PEM) {#trusted-ca-certificate-pem}
 
-The AEM Assets as a Cloud Service, AEM Assets Basic (Adobe Managed Services), and AEM Assets Server-to-Server connections each have an optional advanced field, **Trusted CA certificate (PEM)**. It lets you trust a private certificate authority or a self-signed AEM server certificate. This is mainly useful if you use an on-premises Adobe Experience Manager server.
-
-<!-- BECKY CHECK ME: The request says this is an "advanced field". Confirm that it appears after clicking Show advanced settings in each of the three connection types, as written in the field tables above. -->
+The AEM Assets as a Cloud Service, AEM Assets Basic, and AEM Assets Server-to-Server connections each have an optional advanced field, **Trusted CA certificate (PEM)**. It lets you trust a private certificate authority or a self-signed AEM server certificate. This is mainly useful if you use an on-premises Adobe Experience Manager server.
 
 To use this field:
 
