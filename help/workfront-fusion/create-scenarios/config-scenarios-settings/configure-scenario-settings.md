@@ -122,7 +122,7 @@ Once a scenario has been executed, you can by default display information about 
 >
 >If you enable this option, it may be difficult to solve errors that may occur during the execution of a scenario.
 
-### [!UICONTROL Allow storing incomplete executions]
+### [!UICONTROL Allow storing of incomplete executions]
 
 This option determines how Adobe Workfront Fusion proceeds if an error occurs during the execution of a scenario. With this option enabled, the scenario is paused and moved to the incomplete execustion folder. This gives you the possibility to fix the issue and continue executing from where the scenario was stopped. If this option is disabled, the scenario run stops and a rollback phase is started.
 
@@ -142,7 +142,25 @@ For more information on warnings, see [Error types](/help/workfront-fusion/refer
 
 ### [!UICONTROL Auto commit]
 
-The [!UICONTROL Auto commit] settings applies to transactions and defines the way to process a scenario. If the Auto commit option is on, the commit phase on each module starts immediately after completing the operation phase. With the Auto commit option disabled, no commit occurs until operations are executed for all modules (this is the default mode).
+The [!UICONTROL Auto commit] setting applies to transactions and defines how a scenario is processed. This setting is on by default for new scenarios.
+
+* **On:** The commit phase for each module starts immediately after that module's operation phase is complete. Data is committed right away and cannot be restored if an error occurs.
+* **Off:** No commit occurs until the operation phase is complete for all modules in the scenario.
+
+Not every module supports transactionality. Transactions are supported only by modules marked with the tag "ACID".
+
+Turn off [!UICONTROL Auto commit] when you need all modules to succeed before any changes are committed. For example, turn it off when a failure in a later module should roll back the changes made by earlier modules.
+
+For information about how commit settings affect failed runs, see [[!UICONTROL Commit trigger last]](#commit-trigger-last) and [[!UICONTROL Allow storing of incomplete executions]](#allow-storing-of-incomplete-executions).
+
+### [!UICONTROL Commit trigger last]
+
+The [!UICONTROL Commit trigger last] setting controls when the trigger module commits. This setting is on by default for new scenarios.
+
+* **On:** The trigger commits only after the rest of the scenario run succeeds. If a module fails, the trigger does not commit, so the failed item is picked up again on the next run.
+* **Off:** The trigger commits earlier in the run. An item that fails later in the run might be skipped without notice.
+
+Leave [!UICONTROL Commit trigger last] on unless you have a specific reason to turn it off. For example, turn it off when reprocessing a failed item would cause duplicate side effects.
 
 ### Maximum number of cycles
 
