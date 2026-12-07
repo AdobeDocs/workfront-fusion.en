@@ -94,7 +94,7 @@ This module is located in the parent scenario. The fields reflect the data struc
 >
 > Review the following before configuring this module in a production scenario:
 >
-> * **Do not enable Commit Trigger Last (CTL)** on this scenario when Fire and Forget is disabled. CTL will retry the scenario when it suspends waiting for a child response, creating an unbounded retry loop.
+> * **Do not enable Commit trigger last** on this scenario when Fire and Forget is disabled. Commit trigger last will retry the scenario when it suspends waiting for a child response, creating an unbounded retry loop.
 > * **Use caution when placing this module inside an iterator.** Dispatching a child scenario for each item in a large iterator creates significant platform load. Consider inlining the child scenario's logic or pre-computing shared lookups outside the iterator.
 > * **Fire and Forget** means the parent has no visibility into whether the child ran or succeeded. Use only when child failures are monitored independently.
 >
@@ -118,6 +118,8 @@ To configure the Call a child scenario module
 
 1. Enter or map the information to be passed to the child scenario into the Call a child scenario module.
 1. (Conditional) If you want the parent scenario to continue its execution without waiting for a response from the child scenario, enable the **Fire and Forget** option.
+
+   For more information, see [Chain: wait or fire and forget](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) in the article Speed up scenarios.
 1. Click **OK** to save the module.
 
 >[!NOTE]

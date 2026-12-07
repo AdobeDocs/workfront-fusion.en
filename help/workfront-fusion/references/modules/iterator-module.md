@@ -54,6 +54,8 @@ The general Iterator module has a single field, The [!UICONTROL Array] field. Th
 
 ![Set up iterator](assets/set-up-iterator.jpg)
 
+For information on how iterators and aggregators affect scenario speed, see [Iterator and aggregator](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#iterator-and-aggregator) in the article Speed up scenarios.
+
 Other connectors may include iterator modules specific to that iterator. These contain a Source module field, which allows you to select that module that outputs the array that you want to iterate.
 
 ![Specialized iterators](assets/specialized-iterators.jpg)

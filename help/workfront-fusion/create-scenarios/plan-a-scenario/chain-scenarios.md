@@ -30,6 +30,8 @@ When a parent scenario is waiting for a child scenario to return data, that time
 
 For more information on Fusion's performance guardrails, including timeouts, see [Fusion performance guardrails](/help/workfront-fusion/references/scenarios/fusion-performance-guardrails.md).
 
+For information on using chained scenarios to speed up processing, including fire and forget and fan-out, see [Chain: wait or fire and forget](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) and [Fan out to child scenarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fan-out-to-child-scenarios) in the article Speed up scenarios.
+
 For instructions on configuring Chain modules, see [Chain modules](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md).
 
 For instructions on selecting existing modules in a scenario and moving them into a new child scenario, see [Move modules to a chain](/help/workfront-fusion/manage-scenarios/move-modules-to-a-chain.md).

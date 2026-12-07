@@ -18,6 +18,8 @@ feature_v2:
 
 By default, a scenario runs every 15 minutes. You can change this by defining when and how often an activated scenario runs. Fusion scenarios can be scheduled to run as often as every 5 minutes.
 
+Scheduled runs of a scenario never overlap. For more information, see [Scheduled runs](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#scheduled-runs) and [Batch on a schedule](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#batch-on-a-schedule) in the article Speed up scenarios.
+
 ## Access requirements
 
 +++ Expand to view access requirements for the functionality in this article.

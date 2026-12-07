@@ -37,6 +37,8 @@ For a video introduction to data stores in Workfront Fusion, see:
 
 * [Data Stores](https://video.tv.adobe.com/v/3427029/){target=_blank}
 
+For an example of using a data store to process records in a fair order, see [Fair queue in a data store](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fair-queue-in-a-data-store) in the article Speed up scenarios.
+
 ## Access requirements
 
 +++ Expand to view access requirements for the functionality in this article.

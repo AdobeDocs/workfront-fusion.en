@@ -55,6 +55,8 @@ A worker pool is a way to process scenario executions in parallel. Each worker p
 
 When a scenario is executed, it passes into the worker pool's execution queue. Workers in the pool continuously pull tasks from the execution pool and process them in parallel.
 
+For more information about how scenarios share workers, and about ways to speed up or control how scenarios run, see [Speed up scenarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md).
+
 If the execution queue depth increases, and all existing workers are being used, Workfront Fusion automatically scales the pool by adding more workers. This scaling is dynamic and event-driven, meaning capacity exacts or contracts based on real-time load without action from your or your organization.
 
 The Workfront Fusion team continuously monitors utilization and scaling behavior of pools, and can review thresholds or patterns to ensure consistent performance as usage grows.
