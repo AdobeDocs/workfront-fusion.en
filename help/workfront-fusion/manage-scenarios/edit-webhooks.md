@@ -52,3 +52,11 @@ You can edit webhooks from a scenario, or from the Webhooks list.
 1. In the blue banner at the bottom of the screen, click **Edit**.
 1. Make any desired edits to the webhook.
 1. Click **Save** to save the webhook and return to the Webhooks list.
+
+## Set a webhook's priority
+
+All scenarios in a worker pool share one queue. When many scenarios compete for workers, messages from a webhook with a higher priority are processed first. A run that is already in progress is not interrupted.
+
+You set a webhook's priority in the **Priority** column on the **Webhooks** page. Team admins, organization admins, and organization owners can change a webhook's priority.
+
+For more information, see [Webhook priority](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#webhook-priority) in the article Speed up scenarios.

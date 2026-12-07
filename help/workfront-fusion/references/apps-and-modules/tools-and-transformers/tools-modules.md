@@ -225,6 +225,8 @@ This module allows you to delay the scenario flow for up to 300 seconds (5 minut
 
 This function can be useful, for example, if you want to lower the [!DNL target] service server load or to imitate human behavior when sending bulk SMS or emails.
 
+A sleeping scenario holds a worker that is unavailable to other scenarios in the worker pool. For more information, see [Sleeps](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sleeps) in the article Speed up scenarios.
+
 <table style="table-layout:auto"> 
  <col> 
  <col> 

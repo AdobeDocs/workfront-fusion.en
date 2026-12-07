@@ -99,6 +99,8 @@ When sequential processing is enabled, parallel executions of the scenario are d
 >
 >There will be automatic processing delays as each payload is processed before the next is started.
 
+Sequential processing limits a scenario to one worker at a time, which can slow it down. For more information, see [Sequential processing](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sequential-processing) in the article Speed up scenarios.
+
 **Incomplete Executions**: If "Incomplete Executions" is also enabled, if an error occurs during the execution of a scenario, the scenario is paused. One of the following then occurs:
 
 * If the Sequential processing option is **enabled**, Workfront Fusion stops processing the pre-existing sequence until all incomplete executions are resolved.
@@ -209,6 +211,8 @@ You can see the already-run cycles in the History area of the Scenario Details p
 For more information about this page, see [Scenario details](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
 
 >[!ENDSHADEBOX]
+
+For information on using Maximum number of cycles with sequential processing to control how quickly a scenario runs, see [Sequential batching](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sequential-batching) in the article Speed up scenarios.
 
 ### Number of consecutive errors
 

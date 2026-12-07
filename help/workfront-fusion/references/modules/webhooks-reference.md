@@ -174,6 +174,8 @@ Deactivated webhooks are deleted and unregistered automatically if they are not 
 
 You can create your own webhooks. For more information, see [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md).
 
+For information on calling a custom webhook in a child scenario, and whether the parent scenario waits for a response, see [Call a child scenario with HTTP](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#call-a-child-scenario-with-http) in the article Speed up scenarios.
+
 ## Resources
 
 For more information on cycles, see [Scenario execution, cycles, and phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
