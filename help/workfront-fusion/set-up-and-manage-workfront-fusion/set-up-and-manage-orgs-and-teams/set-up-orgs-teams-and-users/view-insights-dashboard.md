@@ -59,10 +59,15 @@ For more detail about the information in this table, see [Access requirements in
 
 -->
 
-In the Fusion Insights dashboard, you can see the following metrics.
+In the Fusion Insights dashboard, you can see metrics in the following areas.
+
+### Failed executions logs
 
 * **Failed Executions Logs**
    This table lists every failed or warning scenario execution across your organization, so you can find and troubleshoot problem runs without leaving the dashboard.
+
+### Operations
+
 * **Organization Operations**
    This chart allows you to view the number of operations used in your organization. You can select specific teams or scenarios, and view operations in the last week, month, or year. 
 * **Operations by Connector**
@@ -70,13 +75,32 @@ In the Fusion Insights dashboard, you can see the following metrics.
 
    To see details for a connector, hover over its section of the chart. A window shows the connector's name, the number of operations, and its share of the total operations.
 * **Operations by Team**
-   This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, click the team.
+   This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, including the **Webhook queues** widget, click the team.
 * **Top scenarios by operations**
    This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
 
 >[!NOTE]
 >
 >The timeframe selected at the top of the Operations sections applies to all the metrics in that section.
+
+### Resources
+
+>[!NOTE]
+>
+>The widget shows the webhooks for one team at a time. To choose the team, use the team picker in the Resources header. When you click a team in the **Operations by Team** widget, that team is also selected in this widget.
+
+* **Webhook queues**
+   This widget shows which of your webhooks have events waiting to be processed, so you can spot a backlog before events are delayed or lost.
+
+   * The widget lists only webhooks that have a queue, largest first. Each row shows the scenario name, with the webhook name underneath. To open the scenario or webhook, click the name.
+   * Each bar shows the queue's share of your organization's limit, labeled `queued / limit – percent`. The color of the bar shows how full the queue is:
+
+     * Blue: The queue is at a normal level.
+     * Orange, with a **[!UICONTROL High]** badge: The queue is at 50% or more of the limit.
+     * Red, with a **[!UICONTROL Near limit]** badge: The queue is at 80% or more of the limit.
+
+   * A **[!UICONTROL Disabled]** badge means events are waiting, but nothing is processing them.
+   * The list loads more webhooks as you scroll. If no events are waiting, the widget displays "No queued events". If the widget cannot load, it displays "Couldn't load webhook queues".
 
 <!--
 
@@ -161,7 +185,7 @@ If you remove all of the widgets, the page displays a "No widgets on this page" 
 
 ## Refresh the Insights dashboard
 
-To reload the data of every widget, click **[!UICONTROL Refresh]** next to **[!UICONTROL Customize]**.
+To reload the data of every widget, click the **[!UICONTROL Refresh]** icon ![Refresh icon](assets/refresh-icon.png) next to **[!UICONTROL Customize]**.
 
 * Each widget keeps its filters.
 * The **[!UICONTROL Refresh]** button shows a pending state until all widgets finish loading.
