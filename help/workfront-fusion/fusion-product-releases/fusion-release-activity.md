@@ -30,6 +30,10 @@ Adobe Workfront Fusion connects your apps and web services seamlessly so that yo
 
 ## Fusion releases in 2026
 
+### December 2026
+
+* [Workfront Fusion release activity: Week of December 7, 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-7.md)
+
 ### November 2026
 
 * [Workfront Fusion release activity: Week of November 30, 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-11-30.md)
