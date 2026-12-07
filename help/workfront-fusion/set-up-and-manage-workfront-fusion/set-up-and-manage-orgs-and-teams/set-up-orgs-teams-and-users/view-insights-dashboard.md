@@ -78,6 +78,21 @@ In the Fusion Insights dashboard, you can see metrics in the following areas.
    This ranked list shows the teams that ran the most operations  in the last week, month, or year, with each team's share of the total. To filter the other widgets by a team, including the **Webhook queues** widget, click the team.
 * **Top scenarios by operations**
    This chart allows you to view which scenarios are using the most operations. You can select specific teams, or view data for the last day, week, or month.
+* **Data store storage**
+   This widget shows how full your team's data stores are, so you can spot a store that is about to run out of space.
+
+   * The widget lists the selected team's data stores, largest first, with empty ones last. Each row shows the store name. To open the store, click the name.
+   * Each bar shows how much of the store's own capacity is used, labeled `size / max size`. The color of the bar shows how full the store is:
+
+     * Blue: The store is at a normal level.
+     * Orange, with a **[!UICONTROL High]** badge: The store is at 50% or more of its capacity.
+     * Red, with a **[!UICONTROL Near limit]** badge: The store is at 80% or more of its capacity.
+
+   * The top-right corner of the widget shows how much storage the team has allocated across all its data stores, compared with the team's storage limit. For example, "70 MB of 500 MB allocated". If the team has no limit, the widget shows only the amount allocated, for example "70 MB allocated".
+   * The widget shows the data stores for one team at a time. To choose the team, use the team picker in the Resources header. When you click a team in the **Operations by Team** widget, that team is also selected in this widget.
+   * The list loads more data stores as you scroll. If the team has no data stores, the widget displays "No data stores yet". If the widget cannot load, it displays "Couldn't load data store storage". To update the widget, click **[!UICONTROL Refresh]**.
+
+   <!-- BECKY CHECK ME: The request refers to "the team picker in the Resources header", but this article does not describe a Resources section or header. Confirm the exact name and location of that header and picker in the live UI. Also confirm whether the Refresh button in the request is the widget's own Refresh button or the page-level Refresh button described under "Refresh the Insights dashboard", and whether "the top-right corner" is the top-right corner of the widget. -->
 
 >[!NOTE]
 >
