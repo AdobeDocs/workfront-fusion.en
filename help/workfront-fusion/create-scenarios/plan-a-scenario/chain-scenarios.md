@@ -14,14 +14,6 @@ feature_v2:
 ---
 # Chain multiple scenarios together
 
->[!IMPORTANT]
->
->This feature is in Beta and is not recommended for mission-critical production workflows. As a Beta feature, behavior may change and edge cases may not be fully handled. 
->
->For stable integrations, consider triggering a second scenario via webhook using an HTTP Request module — this pattern uses fully supported primitives and gives each scenario independent execution control.
->
->If you choose to use chained scenarios, carefully review the design guidance and constraints in this article, particularly the [Best Practices](#best-practices) section.
-
 You can chain scenarios together, allowing one scenario to trigger another, and returning the data output by the second scenario to the first. This allows more modular scenario creation, where you do not have to duplicate scenario sections in multiple scenarios.
 
 You can call multiple child scenarios from a parent scenario, and you can call a child scenario from multiple parent scenarios. You can also nest child scenarios, calling one from another.

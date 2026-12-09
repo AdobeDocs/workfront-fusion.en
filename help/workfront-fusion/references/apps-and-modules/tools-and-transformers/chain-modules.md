@@ -14,14 +14,6 @@ feature_v2:
 ---
 # Chain modules
 
->[!IMPORTANT]
->
->This feature is in Beta and is not recommended for mission-critical production workflows. As a Beta feature, behavior may change and edge cases may not be fully handled. 
->
->For stable integrations, consider triggering a second scenario via webhook using an HTTP Request module — this pattern uses fully supported primitives and gives each scenario independent execution control.
->
->If you choose to use chained scenarios, review [Chain multiple scenarios together](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) for design guidance.
-
 Using the Chain modules, you can connect one scenario to another.
 
 <!--This article will be about the specific module configuration-->
