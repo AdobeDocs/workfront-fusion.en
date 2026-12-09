@@ -41,14 +41,6 @@ Work automation requires rapid processing, so Adobe Workfront Fusion is designed
 * While there is no cap for the number of modules in a scenario, scenarios with more than 150 modules negatively impact the performance of your Workfront Fusion system. For this reason, we do not recommend creating scenarios with over 150 modules.
 * Scenario names can have no more than 120 characters.
 
-## Chained scenarios
-
-* Scenario chaining functionality is in Beta and is not recommended for mission-critical workflows. As a Beta feature, behavior may change and edge cases may not be fully handled. 
-
-   For stable integrations, consider triggering a second scenario via webhook using an HTTP Request module. This pattern uses fully supported primitives and gives each scenario independent execution control.
-
-   If you choose to use chained scenarios, review the design guidance and constraints in the article [Chain multiple scenarios together](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
-
 ## Operations
 
 * The default operation timeout is typically **40 seconds**.
