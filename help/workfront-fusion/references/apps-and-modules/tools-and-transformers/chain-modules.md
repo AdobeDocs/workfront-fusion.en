@@ -85,8 +85,6 @@ This module is located in the parent scenario. The fields reflect the data struc
 >[!IMPORTANT]
 >
 > Review the following before configuring this module in a production scenario:
->
-> * **Do not enable Commit trigger last** on this scenario when Fire and Forget is disabled. Commit trigger last will retry the scenario when it suspends waiting for a child response, creating an unbounded retry loop.
 > * **Use caution when placing this module inside an iterator.** Dispatching a child scenario for each item in a large iterator creates significant platform load. Consider inlining the child scenario's logic or pre-computing shared lookups outside the iterator.
 > * **Fire and Forget** means the parent has no visibility into whether the child ran or succeeded. Use only when child failures are monitored independently.
 >

@@ -112,10 +112,6 @@ When chaining scenarios, follow these practices to avoid recursion:
 
 Because the parent scenario is waiting for a response from the child scenario before it can continue, you must ensure that the child scenario is built so that it will provide a response even if it encounters an error.
 
-### Do not use the "Commit Trigger Last (CTL)" setting
-
-We do not recommend using the scenario setting "Commit Trigger Last (CTL)" with chained scenarios. If you need retry behavior on a scenario that uses chaining, implement it explicitly using an error handling route with a defined maximum retry count.
-
 ### Limit nesting depth
 
 Limit chained scenario networks to two levels of depth (parent → child). Scenarios nested three or more levels deep (parent → child → grandchild) significantly increase complexity, reduce observability, and make it difficult to diagnose failures without engineering support.
