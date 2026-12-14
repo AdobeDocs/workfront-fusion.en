@@ -71,7 +71,7 @@ To use Veeva Vault modules, you must have a Veeva Vault account.
 
 You can create a connection to your Veeva Vault account directly from inside a Veeva Vault module.
 
-When creating a connection, you can select whether to use a password, or whether to use OAuth2 authentication.
+When creating a connection, you can select whether to use a password, or whether to use OAuth2 authentication. OAuth2 connections support two grant types: Client Credentials and Authorization Code.
 
 ### Connect to Veeva Vault using a username and password
 
@@ -110,6 +110,13 @@ When creating a connection, you can select whether to use a password, or whether
 
 ### Connect to Veeva Vault using OAuth2 authentication
 
+An OAuth2 connection to Veeva Vault supports the following grant types. Select the grant type that matches your authentication requirements.
+
+* **Client Credentials**: The connection authenticates as an application, using a client ID and client secret.
+* **Authorization Code**: The connection authenticates through an OAuth 2.0 authorization code flow.
+
+<!-- BECKY CHECK ME: The request says the connector previously supported only Client Credentials and now offers both grant types, but does not describe the connection dialog. Confirm: (1) whether Authorization Code is a new option in the existing Veeva Oauth 2 connection type or a separate connection type, and its exact label; (2) the label and values of the grant type field; (3) which fields appear for each grant type (for example, whether Client Secret, Tenant ID, Profile ID, Ping host, and Scope apply to both); (4) the steps a user completes for Authorization Code, such as a redirect URI or signing in to Veeva Vault; and (5) whether the existing note about Azure AD client credentials applies only to the Client Credentials grant type. Also confirm whether existing OAuth2 connections are unaffected. -->
+
 1. In any Veeva Vault module, click **Add** next to the Connection field.
 1. In the **Connection type** field, select `Veeva Oauth 2`.
 1. Fill in the following fields.
@@ -121,6 +128,10 @@ When creating a connection, you can select whether to use a password, or whether
       <tr> 
        <td role="rowheader">Connection name</td> 
        <td> <p>Enter a name for the connection.</p> </td> 
+      </tr> 
+      <tr> 
+       <td role="rowheader">Grant type</td> 
+       <td> <p>Select the OAuth 2.0 grant type that you want this connection to use: <b>Client Credentials</b> or <b>Authorization Code</b>.</p> </td> 
       </tr> 
       <tr> 
        <td role="rowheader">Authorization Server Provider</td> 
