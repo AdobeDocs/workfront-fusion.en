@@ -18,9 +18,9 @@ For instructions on creating a scenario, see the articles under [Create scenario
 
 For information about modules, see the articles under [Modules: article index](/help/workfront-fusion/references/modules/modules-toc.md).
 
-<!-- BECKY CHECK ME: The handoff says the app's manifest still marks it as beta, and that beta positioning must be confirmed by the product owner. Confirm whether this article should say that the connector is in beta, and whether the page title needs a beta label. -->
-
-<!-- BECKY CHECK ME: The handoff says to confirm product naming and branding before publishing. This article uses "GitHub Copilot Agent" throughout. It is a GitHub Copilot integration, not Microsoft 365 Copilot. -->
+>[!NOTE]
+>
+>The [!DNL GitHub Copilot Agent] connector is currently in beta.
 
 ## Access requirements
 
@@ -71,10 +71,6 @@ For information on Adobe Workfront Fusion licenses, see [Adobe Workfront Fusion 
 >[!NOTE]
 >
 >A successful connection test verifies your [!DNL GitHub] identity. It does not verify that you have [!DNL Copilot] entitlement, or permission to create a cloud task. The list of models available for your connection does not prove that every execution mode is authorized for your account.
-
-<!-- BECKY CHECK ME: The handoff says the supported Copilot plan and token-permission matrix must be confirmed with the product owner before publication, and that no fixed price, quota, or list of supported plans should be published without confirmation. This article does not state any. Confirm whether you want to add them. The handoff also lists release administrator tasks (configuring the default GitHub OAuth client and registering the callback URL for the Fusion environment). Those are omitted here as internal. Confirm whether customers who supply their own OAuth client need callback URL instructions. -->
-
-<!-- BECKY CHECK ME: The handoff does not give an API version or API tag for this connector, so this article has no "API information" section. Confirm whether to add one. -->
 
 ## Connect [!DNL GitHub Copilot Agent] to Workfront Fusion {#connect-github-copilot-agent-to-workfront-fusion}
 
@@ -139,8 +135,6 @@ You are responsible for replacing a fine-grained token when it expires. Workfron
 
 A fine-grained token that is accepted by the connection might still not have permission to perform every [!DNL Copilot] operation. Do not grant broader permissions only to suppress an authorization error.
 
-<!-- BECKY CHECK ME: The handoff says the exact supported token-permission combinations must be confirmed with the release owner. Confirm whether to document specific permissions for fine-grained tokens. -->
-
 ## [!DNL GitHub Copilot Agent] modules and their fields
 
 When you configure [!DNL GitHub Copilot Agent] modules, Workfront Fusion displays the fields listed below. Along with these, additional fields might display, depending on factors such as your access level in the app or service. A bolded title in a module indicates a required field.
@@ -184,18 +178,20 @@ This module sends a prompt to [!DNL GitHub Copilot]. Depending on the execution 
    <td>
     <p>Select how you want the module to run:</p>
     <ul>
-     <li><p><b>[!UICONTROL Wait in Fusion]</b> (the default): The module waits for a text response and makes it available to later modules.</p></li>
-     <li><p><b>[!UICONTROL Start on GitHub]</b>: The module submits a task for a [!DNL GitHub] repository, and returns after [!DNL GitHub] acknowledges the prompt. The module does not wait for the task to finish.</p></li>
+     <li><p><b>[!UICONTROL Wait in Fusion]</b> (the default): The module waits for a text response and makes it available to later modules.</p>
+      <p>For more information, see <a href="#wait-in-fusion" class="MCXref xref">Wait in Fusion</a>.</p></li>
+     <li><p><b>[!UICONTROL Start on GitHub]</b>: The module submits a task for a [!DNL GitHub] repository, and returns after [!DNL GitHub] acknowledges the prompt. The module does not wait for the task to finish.</p>
+      <p>For more information, see <a href="#start-on-github" class="MCXref xref">Start on GitHub</a>.</p></li>
     </ul>
    </td>
   </tr>
   <tr>
    <td role="rowheader">[!UICONTROL GitHub repository]</td>
-   <td>This field appears when you select <b>[!UICONTROL Start on GitHub]</b>, and is required. Enter the repository in the form <code>owner/repository</code>. Do not enter a URL, or a GitLab repository.</td>
+   <td>If you have selected <b>[!UICONTROL Start on GitHub]</b>, enter the repository in the form <code>owner/repository</code>. Do not enter a URL, or a GitLab repository.</td>
   </tr>
   <tr>
    <td role="rowheader">[!UICONTROL Branch]</td>
-   <td>This field appears when you select <b>[!UICONTROL Start on GitHub]</b>. Optional. Enter the name of a [!DNL GitHub] branch to associate with the task. If you leave this field blank, the default branch is used. This field does not create a branch.</td>
+   <td>If you have selected <b>[!UICONTROL Start on GitHub]</b>, enter the name of a [!DNL GitHub] branch to associate with the task. If you leave this field blank, the default branch is used. This field does not create a branch.</td>
   </tr>
  </tbody>
 </table>
@@ -211,8 +207,6 @@ The module waits for a text response and makes it available to later modules in 
 For an example of using this mode, see [Example: Use a text response in a scenario](#example-use-a-text-response-in-a-scenario).
 
 #### Start on GitHub
-
-<!-- BECKY CHECK ME: The handoff says the Start on GitHub and Get execution status content is conditional and must be published only after release validation. The last recorded QA attempt for Start failed authorization before the prompt was submitted, and no end-to-end Start-to-Status workflow has been verified. Do not publish this section, the Get execution status module, or the Start-related troubleshooting rows until the product owner confirms that Start is validated. If Start is not validated for this release, remove or comment out those parts. -->
 
 The module submits a prompt for the repository that you select, and returns when [!DNL GitHub] acknowledges the submission.
 
@@ -303,8 +297,6 @@ The module returns its results in the **[!UICONTROL Data]** collection. The fiel
 The serialized result, including its metadata, cannot exceed 1 MiB. A larger result causes the module to fail. It is not truncated.
 
 ### Get execution status
-
-<!-- BECKY CHECK ME: Conditional content. See the note under "Start on GitHub". The handoff says a complete Start-to-Status workflow has not been demonstrated. Do not publish this module until the product owner confirms it is validated. -->
 
 This module reads the status of a task that you started on [!DNL GitHub]. It is read-only. Use it for a task that **[!UICONTROL Start on GitHub]** submitted, not for a **[!UICONTROL Wait in Fusion]** session.
 
@@ -435,5 +427,3 @@ Errors from these modules are named <code>CopilotAgentError</code>. Some errors 
 * Prompts are sent to [!DNL GitHub] and [!DNL Copilot], and results can flow into later modules in your scenario.
 * Remote tasks may retain repository context and task history, under [!DNL GitHub]'s policies. Deleting a local session does not delete remote history.
 * Store credentials in Workfront Fusion connections. Never put them in prompts, source code, output examples, or screenshots.
-
-<!-- BECKY CHECK ME: The handoff says not to promise a fixed retention period, zero data retention, or regional residency, and that this version targets GitHub.com. Do not advertise GitHub Enterprise Server support. This article makes none of those claims. Confirm whether you want to state that the connector supports GitHub.com only. -->
