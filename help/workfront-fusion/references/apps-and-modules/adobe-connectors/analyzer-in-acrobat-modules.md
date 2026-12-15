@@ -67,30 +67,58 @@ To create a Technical Account, you must have Developer access, or be the System 
 
 For instructions on creating a Technical Account, see [Adobe Acrobat Analyzer REST API Overview](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/analyzer) in the Adobe Acrobat Sign developer documentation.
 
-## [!DNL Analyzer in Acrobat] API information
-
-The [!DNL Analyzer in Acrobat] connector uses the following:
-
-<table style="table-layout:auto"> 
- <col> 
- <col> 
- <tbody> 
-  <tr> 
-   <td role="rowheader">Base URL</td> 
-   <td>Your organization's regional host. For example, <code>https://analyzer-na1.adobe.io</code> for North America or <code>https://analyzer-eu1.adobe.io</code> for Europe.</td> 
-  </tr> 
-  <tr> 
-   <td role="rowheader">API tag</td> 
-   <td>&nbsp;</td> 
-  </tr>
- </tbody> 
-</table>
-
-<!-- BECKY CHECK ME: Confirm the API version and API tag for this connector. They are not in the request or in the developer documentation. Also confirm whether Workfront Fusion resolves the regional host for the user, or whether the user must enter it in the connection. -->
+To upload documents, the connection must act on behalf of a user. That user must be in the same account as the Technical Account, and must be allowlisted for it. For information about allowlisting a user, see "Enable X-On-Behalf-of access" in the [Adobe Acrobat Analyzer REST API Overview](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/analyzer).
 
 ## Connect [!DNL Analyzer in Acrobat] to Workfront Fusion {#connect-analyzer-in-acrobat-to-workfront-fusion}
 
-<!-- BECKY CHECK ME: The request does not describe the connection. Add the connection steps and fields here once confirmed: the label in the Connection type field, and the fields in the Create a connection box. The developer documentation says access uses a Technical Account with OAuth Server-to-Server authentication, so the fields may match the AEM Assets Server-to-Server connection (Client ID, Client Secret, Scopes). Do not publish until confirmed. -->
+To create a connection to [!DNL Analyzer in Acrobat], you need the Client ID, Client secret, and scopes from the OAuth Server-to-Server credential in your Adobe Developer Console project. For information, see [Prerequisites](#prerequisites).
+
+1. In any [!DNL Analyzer in Acrobat] module, click **[!UICONTROL Add]** next to the **[!UICONTROL Connection]** field.
+1. Fill in the following fields:
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Connection name]</td>
+      <td>Enter a name for the connection.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Environment]</td>
+      <td>Select whether you are connecting to a production or non-production environment.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Type]</td>
+      <td>Select whether you are connecting to a service account or a personal account.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Adobe IMS environment] (Advanced)</td>
+      <td>Select the Adobe IMS environment that issues the access token for your credentials. The default is <b>[!UICONTROL Production]</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL On-behalf user]</td>
+      <td>
+       <p>Enter the user that this connection acts on behalf of, in the form <code>email:{email}</code> or <code>userid:{userGuid}</code>.</p>
+       <p>This field is required to upload documents. It is optional for other operations. The user must be in the same account as your Technical Account, and must be allowlisted. If you leave this field empty, the caller is taken from the access token.</p>
+      </td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>Enter the Client ID from your Adobe Developer Console credential.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client secret]</td>
+      <td>Enter the client secret from your Adobe Developer Console credential.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Scopes]</td>
+      <td>Enter the comma-separated scopes from your Adobe Developer Console credential. The default is <code>openid,AdobeID,additional_info.projectedProductContext</code>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Click **[!UICONTROL Continue]** to create the connection and return to the module.
 
 ## [!DNL Analyzer in Acrobat] modules and their fields
 
@@ -122,10 +150,36 @@ This module searches documents or retrieves their processing status.
    <td role="rowheader">[!UICONTROL Connection]</td>
    <td> <p>For instructions about connecting your [!DNL Analyzer in Acrobat] account to Workfront Fusion, see <a href="#connect-analyzer-in-acrobat-to-workfront-fusion" class="MCXref xref">Connect Analyzer in Acrobat to Workfront Fusion</a> in this article.</p> </td> 
   </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Filter expression]</td>
+   <td>Enter or map a filter expression, as an [!DNL Analyzer in Acrobat] <code>FilterExpression</code> object. The object supports nested <code>andExpressions</code> or <code>filter</code>.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Limit]</td>
+   <td>Enter or map the maximum number of documents you want the module to return during each scenario execution cycle. The default is <code>10</code>.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Document IDs]</td>
+   <td>For each document that you want to find, click <b>Add item</b> and enter or map the document's ID.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Collection ID]</td>
+   <td>Enter or map the ID of the collection that contains the documents that you want to find.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Connector ID]</td>
+   <td>Enter or map the ID of the connector that the documents came from.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Attribute IDs]</td>
+   <td>For each attribute that you want to filter the documents by, click <b>Add item</b> and enter or map the attribute's ID.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Statuses]</td>
+   <td>For each processing status that you want to filter the documents by, click <b>Add item</b> and select the status.</td> 
+  </tr> 
  </tbody> 
 </table>
-
-<!-- BECKY CHECK ME: Add the fields for [!UICONTROL Find documents] once confirmed from the module in QA. Also confirm whether this is an action, search, or trigger module, and add the type to the description above. -->
 
 #### [!UICONTROL Get extracted values]
 
@@ -139,14 +193,24 @@ This module retrieves document details and extracted attribute values.
    <td role="rowheader">[!UICONTROL Connection]</td>
    <td> <p>For instructions about connecting your [!DNL Analyzer in Acrobat] account to Workfront Fusion, see <a href="#connect-analyzer-in-acrobat-to-workfront-fusion" class="MCXref xref">Connect Analyzer in Acrobat to Workfront Fusion</a> in this article.</p> </td> 
   </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Document ID]</td>
+   <td>Enter or map the ID of the document that you want to retrieve the details and extracted values for.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Collection ID]</td>
+   <td>Enter or map the ID of the collection that contains the document.</td> 
+  </tr> 
  </tbody> 
-</table>
-
-<!-- BECKY CHECK ME: Add the fields for [!UICONTROL Get extracted values] once confirmed from the module in QA. Also confirm whether this is an action, search, or trigger module, and add the type to the description above. -->
+</table> 
 
 #### [!UICONTROL Upload a document]
 
 This module uploads a document to [!DNL Analyzer in Acrobat] for processing.
+
+>[!NOTE]
+>
+>To upload documents, the **[!UICONTROL On-behalf user]** field in your connection is required.
 
 <table style="table-layout:auto"> 
  <col> 
@@ -156,10 +220,18 @@ This module uploads a document to [!DNL Analyzer in Acrobat] for processing.
    <td role="rowheader">[!UICONTROL Connection]</td>
    <td> <p>For instructions about connecting your [!DNL Analyzer in Acrobat] account to Workfront Fusion, see <a href="#connect-analyzer-in-acrobat-to-workfront-fusion" class="MCXref xref">Connect Analyzer in Acrobat to Workfront Fusion</a> in this article.</p> </td> 
   </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Source file]</td>
+   <td>Select a source file from a previous module, or map the source file's name and data.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Collection IDs]</td>
+   <td>For each collection that you want to add the document to, click <b>Add item</b> and enter or map the collection's ID.</td> 
+  </tr> 
  </tbody> 
 </table>
 
-<!-- BECKY CHECK ME: Add the fields for [!UICONTROL Upload a document] once confirmed from the module in QA. Also confirm whether this is an action, search, or trigger module, and add the type to the description above. -->
+<!-- BECKY CHECK ME: The screenshot shows the Source file options (a file from an earlier module, or Map) and the Collection IDs field, with no help text. The Source file description uses the standard wording from other connectors. Confirm the fields that appear when Map is selected, and confirm that Collection IDs are the collections that the uploaded document is added to. Also confirm whether this is an action, search, or trigger module, and add the type to the description above. -->
 
 ### Attributes
 
@@ -177,10 +249,26 @@ This module retrieves the attribute groups available for searching.
    <td role="rowheader">[!UICONTROL Connection]</td>
    <td> <p>For instructions about connecting your [!DNL Analyzer in Acrobat] account to Workfront Fusion, see <a href="#connect-analyzer-in-acrobat-to-workfront-fusion" class="MCXref xref">Connect Analyzer in Acrobat to Workfront Fusion</a> in this article.</p> </td> 
   </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Includes]</td>
+   <td>For each attribute source that you want to include in the response, click <b>Add item</b> and enter or map the source. If you do not add any, the module defaults to <code>user</code>.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Expand]</td>
+   <td>For each additional field that you want to include in the response, click <b>Add item</b> and enter or map the field. If you do not add any, the response is not expanded.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Exclude]</td>
+   <td>For each attribute state that you want to exclude from the response, click <b>Add item</b> and enter or map the state. If you do not add any, no attributes are excluded.</td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Collection ID]</td>
+   <td>Enter or map the ID (UUID) of a collection to filter the attributes by.</td> 
+  </tr> 
  </tbody> 
 </table>
 
-<!-- BECKY CHECK ME: Add the fields for [!UICONTROL Find relevant attributes] once confirmed from the module in QA. Also confirm whether this is an action, search, or trigger module, and add the type to the description above. -->
+<!-- BECKY CHECK ME: Confirm the values that can be added in the Includes, Expand, and Exclude fields, and add them to the descriptions above if users need them. Also confirm whether this is an action, search, or trigger module, and add the type to the description above. -->
 
 ### Other
 
@@ -188,7 +276,7 @@ This module retrieves the attribute groups available for searching.
 
 #### [!UICONTROL Make a custom API call]
 
-This module makes a request to your organization's [!DNL Analyzer in Acrobat] API.
+This module makes a custom API call to your organization's [!DNL Analyzer in Acrobat] API.
 
 <table style="table-layout:auto"> 
  <col> 
@@ -199,29 +287,28 @@ This module makes a request to your organization's [!DNL Analyzer in Acrobat] AP
    <td> <p>For instructions about connecting your [!DNL Analyzer in Acrobat] account to Workfront Fusion, see <a href="#connect-analyzer-in-acrobat-to-workfront-fusion" class="MCXref xref">Connect Analyzer in Acrobat to Workfront Fusion</a> in this article.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader">[!UICONTROL URL]</td> 
-   <td><p>Enter a path relative to your organization's [!DNL Analyzer in Acrobat] base URL.</p></td> 
+   <td role="rowheader"> <p>[!UICONTROL URL]</p> </td> 
+   <td> <p>Enter a path relative to your [!DNL Analyzer in Acrobat] base URL.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader">[!UICONTROL Method]</td> 
-   <td><p>Select the HTTP request method you want to use for the API call. For more information, see <a href="/help/workfront-fusion/references/modules/http-request-methods.md" class="MCXref xref">HTTP request methods</a>.</p></td> 
+   <td role="rowheader"> <p>[!UICONTROL Method]</p> </td> 
+   <td> <p>Select the HTTP request method you need to configure the API call. For more information, see <a href="/help/workfront-fusion/references/modules/http-request-methods.md" class="MCXref xref">HTTP request methods</a>.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL Headers]</td> 
-   <td>
-    <p>Add the headers of the request in the form of a standard JSON object. For example, <code>{"Content-type":"application/json"}</code></p>
-    <p>Workfront Fusion adds authorization headers automatically.</p>
-   </td> 
+   <td> <p>Add the headers of the request in the form of a standard JSON object.</p> <p>For example, <code>{"Content-type":"application/json"}</code></p> <p> Workfront Fusion adds authorization headers automatically.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL Query String]</td> 
-   <td><p>Enter the request query string.</p></td> 
+   <td> <p>Enter the request query string. For each key/value pair, click <b>Add item</b> and enter the key and value.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL Body]</td> 
-   <td><p>Add the body content for the API call in the form of a standard JSON object.</p></td> 
+   <td> <p>Add the body content for the API call in the form of a standard JSON object.</p> <p>Note:  <p>When using conditional statements such as <code>if</code> in your JSON, put the quotation marks outside of the conditional statement.</p> 
+     <div class="example" data-mc-autonum="<b>Example: </b>"> 
+      <p> <img src="/help/workfront-fusion/references/apps-and-modules/assets/quotes-in-json-350x120.png" style="width: 350;height: 120;"> </p> 
+     </div> </p> </td> 
   </tr> 
  </tbody> 
 </table>
 
-<!-- BECKY CHECK ME: Confirm the fields of the Make a custom API call module. The rows above are the standard fields for this module in other connectors. Confirm the exact labels (for example, URL or Path), the base URL that the path is relative to, and which headers Fusion adds automatically. -->
