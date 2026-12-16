@@ -467,6 +467,7 @@ nudge: true
             * [Email modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/email-modules.md)
             * [Figma modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/figma-modules.md)
             * [Github modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/github.md)
+            * [GitHub Copilot Agent modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/github-copilot-agent-modules.md)
             * [GitLab modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/gitlab-modules.md)
             * [Gmail modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/gmail-modules.md)
             * [Google Calendar modules](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/google-calendar-modules.md)
