@@ -71,7 +71,7 @@ To use Veeva Vault modules, you must have a Veeva Vault account.
 
 You can create a connection to your Veeva Vault account directly from inside a Veeva Vault module.
 
-When creating a connection, you can select whether to use a password, or whether to use OAuth2 authentication.
+When creating a connection, you can select whether to use a password, or whether to use OAuth2 authentication. There are two OAuth2 connection types. One uses the Client Credentials grant type, and the other uses the Authorization Code grant type.
 
 ### Connect to Veeva Vault using a username and password
 
@@ -110,8 +110,15 @@ When creating a connection, you can select whether to use a password, or whether
 
 ### Connect to Veeva Vault using OAuth2 authentication
 
+There are two OAuth2 connection types for Veeva Vault. Select the connection type that matches your authentication requirements:
+
+* `Veeva Oauth 2`: Uses the Client Credentials grant type.
+* `Veeva Oauth 2 (authorization code)`: Uses the Authorization Code grant type.
+
+The fields are the same for both connection types.
+
 1. In any Veeva Vault module, click **Add** next to the Connection field.
-1. In the **Connection type** field, select `Veeva Oauth 2`.
+1. In the **Connection type** field, select `Veeva Oauth 2` or `Veeva Oauth 2 (authorization code)`.
 1. Fill in the following fields.
 
     <table style="table-layout:auto"> 
