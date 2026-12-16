@@ -64,6 +64,10 @@ The new experience includes:
 * An Ask AI button.
 * An updated connector picker with category navigation and the ability to mark favorites inline.
 * A dark mode that follows your appearance setting.
+* Designer settings, which let you customize the canvas background, link style, text size, and more.
+* Your own layout of a scenario, which you can arrange without changing the scenario for other users.
+* Favorites that you can star in the module browser.
+* Notes that you can add anywhere on the canvas.
 * The ability to fold a router to hide its routes.
 * [Live Trail](/help/workfront-fusion/manage-scenarios/live-trail.md), a panel that shows a scenario run as it happens.
 * Several Developer Tools that are now built into the scenario editor.
@@ -107,6 +111,8 @@ If you do not see the toggle, the new experience might not be available to your 
 * [Ask AI](#ask-ai)
 * [Canvas navigation](#canvas-navigation)
 * [Canvas display](#canvas-display)
+* [Designer settings](#designer-settings)
+* [Your own layout of a scenario](#your-own-layout-of-a-scenario)
 * [Keyboard shortcuts](#keyboard-shortcuts)
 
 #### Editing actions
@@ -118,7 +124,8 @@ These actions are available at the top of the screen, rather than in the bottom 
 | Action | Details |
 | ---------- | ---------- |
 | Scenario name | The scenario's name is shown at the top-left of the screen. To rename the scenario, click on the name and enter a new one. |
-| Compact view | Toggle a view where modules on the canvas shrink to small tiles, the grid tightens, and long module names wrap instead of being cut off. Switching views does not reload the scenario. |
+| Compact view | Toggle a view where modules on the canvas shrink to small tiles, the grid tightens, and long module names wrap instead of being cut off. Switching views does not reload the scenario. Your Compact view choice is saved only for you. For more information, see [Your own layout of a scenario](#your-own-layout-of-a-scenario). |
+| Designer settings | Open the Designer settings panel to customize how the canvas looks and how scenarios are laid out. For more information, see [Designer settings](#designer-settings). The gear icon is next to the **[!UICONTROL Compact view]** toggle. |
 | Feedback | Send feedback about the new experience. This button is in the upper-right corner of the scenario editor, next to the Compact view toggle. |
 | Undo </br>![Undo icon](assets/undo-icon.png) | Undo the most recent actions, most recent first. You can undo actions from the current session only. |
 | Redo </br>![Redo icon](assets/redo-icon.png) | Redo recent actions. You can redo actions from the current session only. |
@@ -143,9 +150,9 @@ You may need to click on the three-dot icon in the Controls area to view some of
 | Action | Details |
 | ---------- | ---------- |
 | Save <p>![Save icon](assets/save-icon-new.png)</p> | <p>After saving your scenario, a new version will be available under the three-dot menu in case you need to access it in the future. Previously saved scenario versions are available for 60 days after the next scenario version is created. </p><p>To retain scenario version history beyond 60 days for audit purposes, we recommend saving and archiving a blueprint of the scenario in another location.</p> |
-| Scenario settings <p>![Scenario settings icon](assets/scenario-settings-icon-new.png)</p> | The scenario settings panel contains advanced settings for the scenario. For more information about the settings available, see [Configure scenario settings](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md). Request and response details are not kept for every run. To collect them for the scenario's regular runs, turn on Temporary debug logs. For more information, see [Temporary debug logs](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#temporary-debug-logs).  |
-| Notes <p>![Notes icon](assets/notes-icon-new.png)</p> | Make notes about the scenario. Other users can view these notes when they are in the scenario. For more information, see [Add notes to a scenario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/add-notes-to-scenario.md). |
-| Auto-align <p>![Auto-align icon](assets/auto-align-icon-new.png)</p> | Auto-align the modules in your scenario. |
+| Scenario settings <p>![Scenario settings icon](assets/scenario-settings-icon-new.png)</p> | The scenario settings panel contains advanced settings for the scenario. For more information about the settings available, see [Configure scenario settings](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md). Request and response details are not kept for every run. To collect them for the scenario's regular runs, turn on Temporary debug logs. For more information, see [Temporary debug logs](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#temporary-debug-logs). |
+| Notes <p>![Notes icon](assets/notes-icon-new.png)</p> | Make notes about the scenario. Other users can view these notes when they are in the scenario. In the new experience, you can place a note anywhere on the canvas, and you can use this button to show or hide all notes. For more information, see [Add notes to a scenario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/add-notes-to-scenario.md). |
+| Auto-align <p>![Auto-align icon](assets/auto-align-icon-new.png)</p> | Auto-align the modules in your scenario. The spacing is set by the **[!UICONTROL Spacing for auto-align]** setting in [Designer settings](#designer-settings). Auto-aligning changes only your own layout, not the layout that other users see. For more information, see [Your own layout of a scenario](#your-own-layout-of-a-scenario). |
 | Search <p>![Search icon](assets/search-modules-icon-new.png)</p> | Open Search (press **Ctrl + K** on Windows or **⌘ K** on Mac). Search finds modules by name or ID. It also finds every mapped value, every module setting, and every filter condition in the scenario. Each result shows where the match was found, for example _Mapper · Approval ID_, with the matching text highlighted. Filters are listed in their own section. To find every place that uses a value, paste a reference such as `{{1.name}}`. Search finds exactly that reference, but not `{{21.name}}` or `{{1.names}}`. Click a result to open the module or filter. The matching field is briefly highlighted and scrolled into view. As you move through filter results with the arrow keys, the canvas shows the filter and the two modules that it connects. <!-- BECKY CHECK ME: Search row rewritten from the 11/2/26 release note (fusion-2026-11-2.md) (renamed from 'Search modules' to 'Search'). The old text also said you can search by module type or application; the release note does not mention that, so I removed it. Confirm, and confirm the icon and the tool tip label. --> |
 | Find and replace <p>![Find and replace icon](assets/find-and-replace-icon-new.png)</p> | <p>Search for and replace variables, mapped value sources, or connections across the scenario's modules. Use the tabs to:</p><ul><li>Replace a mapped variable across the whole scenario or in one module.</li><li>Remap references from one source module to another.</li><li>Copy a connection to one or all compatible modules from the same app.</li></ul><p>The panel previews the modules that will be affected before you make the change. Select a row in the preview to go to that module on the canvas.</p> <p>For more information, see [Find and replace variables, sources, and connections in a scenario](/help/workfront-fusion/manage-scenarios/find-and-replace.md).</p> |
 | Snippets <p>![Snippets icon](assets/snippets-icon-new.png)</p> | <p>Snippets are scenario sections that are saved as a unit. To create one, select modules and save them as a snippet. In the Snippets panel, you can search, tag, preview, pin, sort, and drag and drop snippets, and import and export them. You can share snippets with teams or organizations, or send a copy directly to another user. Shared snippets display on their own tab.</p> <p>For more information, see [Save and reuse scenario sections with snippets](/help/workfront-fusion/create-scenarios/add-modules/use-snippets.md).</p> |
@@ -170,13 +177,29 @@ You may need to click on the three-dot icon in the Controls area to view some of
 
 ![Favorites panel](assets/favorites-new.png)
 
-You can use the Favorites icon to add modules you use often.
+You can use Favorites to quickly access the apps you use often.
+
+To star an app:
+
+1. Right-click an empty spot on the canvas and select **[!UICONTROL Add a module]** to open the module browser.
+1. Select the star next to the app name.
+
+   Starred apps appear in the **[!UICONTROL Favorites]** list at the top of the module browser and in the **[!UICONTROL Favorites]** section of the bottom toolbar.
+
+To remove an app from your favorites, select its star again.
 
 | Action | Details |
 | ---------- | ---------- |
-| Your favorite connectors | The connectors you've marked as favorites are shown here. |
-| Add favorite icon | Click this icon to select another connector to add to the favorites section. |
+| Your favorite apps | The apps you've starred are shown here. |
+| Add favorite icon | Click this icon to select another app to add to the favorites section. |
 | Overflow icon | If you have more favorites than can fit in the toolbar, an overflow (three-dot) icon displays so you can access the rest. |
+
+Keep the following in mind:
+
+* You have one list of favorites for all of your organizations. It follows you across browsers and devices.
+* You can star built-in tools such as Flow control and Tools. They appear in the **[!UICONTROL Favorites]** list of the module browser. The toolbar already has buttons for them.
+* A custom app that exists in only one organization appears in your favorites only in that organization.
+* Your favorites start empty. Favorites that you marked before this change were not carried over.
 
 #### Ask AI
 
@@ -208,6 +231,73 @@ The new canvas also changes how scenarios look as you work.
 | Dark mode | The canvas follows your dark appearance setting under your Adobe preferences, including module cards, links, panels, controls, and status information. |
 | Open module or filter | When you open a module, the canvas no longer moves. Instead, the module gets a moving dashed outline. When you open a filter, its label on the connection gets the same outline. The outline color matches the module's color and adjusts automatically so that it stays visible in light and dark mode. |
 | Right-side panel | Module setup, module inspection, the module browser, Find and replace, Snippets, [Live Trail](/help/workfront-fusion/manage-scenarios/live-trail.md), and request and response details open in the same panel on the right side of the canvas. </br>To resize the panel, drag its left edge to make it wider or narrower, or double-click the edge to return to the default width. Your width is remembered, including when you sign in from another browser. On a smaller screen, the panel automatically fits the window. While a panel is maximized, you can't change its width. |
+
+#### Designer settings
+
+Designer settings change how the new scenario editor looks and behaves. Your settings are saved for your user and apply to every scenario. They follow you across browsers and devices. They never change a scenario or what your teammates see. The settings are also available when you view an execution in History and in Incomplete executions.
+
+To open Designer settings, click the gear button next to **[!UICONTROL Compact view]**.
+
+![Designer settings icon](assets/designer-settings-icon-new.png)
+
+>[!NOTE]
+>
+>If you don't see this button, your organization has not enabled this feature.
+
+Canvas settings:
+
+| Setting | Details |
+| ---------- | ---------- |
+| [!UICONTROL Background pattern] | Select dots, a grid, or no pattern. |
+| [!UICONTROL Background colour] | Select the default grey, one of seven colors shown as circles, or **[!UICONTROL Custom colour]**. Workfront Fusion uses a light or dark shade of the color for readability. |
+| [!UICONTROL Background tint] | Select **[!UICONTROL Subtle]**, **[!UICONTROL Normal]**, or **[!UICONTROL Strong]**. |
+| [!UICONTROL High contrast] | Turn on to increase the contrast of the canvas. |
+| [!UICONTROL Minimap] | Show or hide the minimap in the lower-right corner of the canvas. |
+| [!UICONTROL Snap to grid when dragging] | Snap modules to the grid when you drag them. This requires a dots or grid background pattern. |
+| [!UICONTROL Show module IDs] | Show the ID of each module on the canvas. |
+
+Layout settings:
+
+| Setting | Details |
+| ---------- | ---------- |
+| [!UICONTROL Spacing for auto-align] | Select **[!UICONTROL Tight]**, **[!UICONTROL Normal]**, or **[!UICONTROL Loose]**. While you are editing, the canvas re-arranges immediately. Otherwise, the spacing applies the next time you auto-align. |
+| [!UICONTROL Link style] | <p>Select **[!UICONTROL Curved]** or **[!UICONTROL Straight]**. Straight links have rounded corners.</p><p>This setting is not shown in the EMS-branded experience, where links are shown as a row of dots.</p> |
+| [!UICONTROL Text size] | Select **[!UICONTROL Small]**, **[!UICONTROL Regular]**, or **[!UICONTROL Large]**. |
+
+To return all settings to their original values, click **[!UICONTROL Reset to defaults]** at the bottom of Designer settings.
+
+#### Your own layout of a scenario
+
+In the new experience, the way you arrange a scenario is saved for you only. The following actions change only your own layout:
+
+* Moving modules
+* Auto-aligning
+* Turning Compact view on or off
+* Folding or unfolding routers
+
+These changes save automatically. They don't count as a change to the scenario, they don't show an unsaved-changes warning, and they don't create a new scenario version. Adding, removing, and setting up modules still change the scenario for everyone.
+
+Keep the following in mind:
+
+* Undo and Redo apply to changes to the scenario, not to moving modules.
+* If you have view-only access to a scenario, you can still turn Compact view on or off and fold routers for yourself. You need edit access to move modules.
+* History and Incomplete executions show your arrangement of the scenario.
+* A scenario reopens at the zoom level and position where you left it, in the same browser.
+
+##### Share your layout
+
+The **[!UICONTROL My layout]** section of Designer settings has the following options:
+
+| Option | Details |
+| ---------- | ---------- |
+| [!UICONTROL Make this the default layout] | Saves your arrangement as the scenario's default layout, which users see until they arrange the scenario themselves. This also saves the scenario. You need edit access to the scenario. |
+| [!UICONTROL Reset to the shared layout] | Discards your arrangement and shows the scenario's default layout. This option appears only after you have arranged the scenario yourself. |
+
+##### Owner of the default layout
+
+The user who most recently selected **[!UICONTROL Make this the default layout]** owns the default layout. This is usually the user who created the scenario. When the owner moves modules, the default layout changes for everyone. The **[!UICONTROL My layout]** section tells the owner: "You set this scenario's default layout, so your changes update it for everyone."
+
+The classic experience always shows the default layout.
 
 #### Keyboard shortcuts
 

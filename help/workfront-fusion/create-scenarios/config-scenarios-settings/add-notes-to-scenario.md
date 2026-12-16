@@ -48,6 +48,11 @@ For more detail about the information in this table, see [Access requirements in
 
 ## Add notes
 
+* [Add a note to a module](#add-a-note-to-a-module)
+* [Add a note anywhere on the canvas in the new experience](#add-a-note-anywhere-on-the-canvas-in-the-new-experience)
+
+### Add a note to a module
+
 1. Right-click a Workfront module, then click **[!UICONTROL Add a note]**.
 1. In the note that appears, click the Edit icon ![Edit icon](assets/edit-note.png).
 1. Enter the text of your note.
@@ -61,3 +66,23 @@ For more detail about the information in this table, see [Access requirements in
    When notes are open, a circle appears around the Notes icon.
 
    ![Notes icon with circle](assets/notes-icon-with-circle.png)
+
+### Add a note anywhere on the canvas in the new experience
+
+In the new Scenario Designer, you can also add a note to an empty spot on the canvas.
+
+For more information about the new Scenario Designer, see [Use the scenario editor in the new experience](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#use-the-scenario-editor-in-the-new-experience-recommended) in the article The scenario editor.
+
+1. Click **[!UICONTROL Scenarios]** in the left panel.
+1. Find the scenario you want, then click the name.
+1. Click anywhere on the scenario to enter the scenario editor.
+1. Right-click an empty spot on the canvas, then click **[!UICONTROL Add a note]**.
+1. In the note that appears, click the Edit icon.
+1. Enter the text of your note, then click away from the note. The note saves automatically.
+1. (Optional) To move the note, drag it to a new location.
+1. (Optional) To change the note, click the Edit icon, then change the text.
+1. (Optional) To remove the note, click the X on the note.
+
+Notes are part of the scenario, so everyone who opens the scenario sees them. To show or hide all notes, click the **[!UICONTROL Notes]** button in the toolbar. You can still add a note to a module by right-clicking the module.
+
+The classic experience keeps notes that are added to the canvas, but doesn't display them.

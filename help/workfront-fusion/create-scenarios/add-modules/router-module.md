@@ -243,7 +243,7 @@ The folded router shows how many routes and modules are hidden, including the se
 
 Folding a router does not remove or disable anything. Search, validation, Live Trail, and execution history automatically expand a folded router when they need to show a module that is inside it.
 
-The folded state is saved with the scenario and works with undo and redo. When you review a scenario execution, the complete scenario always displays.
+The folded state is saved for you only, so it doesn't change the scenario for other users. For more information, see [Your own layout of a scenario](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#your-own-layout-of-a-scenario).<!-- BECKY CHECK ME: The previous text said the folded state is saved with the scenario and works with undo and redo. The new handoff says folding is now saved only for the user and undo/redo do not apply to layout changes. Confirm the undo/redo part for folding. --> When you review a scenario execution, the complete scenario always displays.
 
 ## Example: `if/else` use case
 
