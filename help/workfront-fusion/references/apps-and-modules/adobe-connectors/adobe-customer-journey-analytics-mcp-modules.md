@@ -18,8 +18,6 @@ The app connects to CJA using Adobe IMS OAuth Server-to-Server credentials. The 
 
 An AI provider processes the prompt and selects among the tools that you allow. CJA credentials and AI provider credentials are separate.
 
-<!-- BECKY CHECK ME: The handoff says the connector is not yet in production, and that production rollout and the release date are not confirmed. The source manifest marks the app as beta. Do not publish this article until availability is confirmed. Also confirm whether this article, and the release note, must identify the app as beta, and add a beta note like the one in the GitHub Copilot Agent modules article if so. -->
-
 For instructions on creating a scenario, see the articles under [Create scenarios: article index](/help/workfront-fusion/create-scenarios/create-scenarios-toc.md).
 
 For information about modules, see the articles under [Modules: article index](/help/workfront-fusion/references/modules/modules-toc.md).
@@ -75,7 +73,6 @@ For information on configuring product profiles, see [MCP permissions](https://d
 ## Connect Adobe Customer Journey Analytics MCP to Workfront Fusion {#connect-adobe-customer-journey-analytics-mcp-to-workfront-fusion}
 
 1. In the **[!UICONTROL Process a user prompt]** module, click **[!UICONTROL Add]** next to the **[!UICONTROL Connection]** field.
-1. In the **[!UICONTROL Connection type]** field, select **[!UICONTROL Adobe Customer Journey Analytics MCP (server-to-server)]**.
 1. Fill in the following fields:
 
    <table style="table-layout:auto">
@@ -83,12 +80,24 @@ For information on configuring product profiles, see [MCP permissions](https://d
     <col>
     <tbody>
      <tr>
+      <td role="rowheader">[!UICONTROL Connection name]</td>
+      <td>Enter a name for the new connection.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Environment]</td>
+      <td>Select whether you are connecting to a production or non-production environment.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Type]</td>
+      <td>Select whether you are connecting to a service account or a personal account.</td>
+     </tr>
+     <tr>
       <td role="rowheader">[!UICONTROL Client ID]</td>
       <td>Enter the client ID from the Adobe Developer Console Server-to-Server credential.</td>
      </tr>
      <tr>
       <td role="rowheader">[!UICONTROL Client Secret]</td>
-      <td>Enter the client secret from that credential.</td>
+      <td>Enter the client secret from the Adobe Developer Console Server-to-Server credential.</td>
      </tr>
      <tr>
       <td role="rowheader">[!UICONTROL IMS organization ID]</td>
@@ -96,7 +105,7 @@ For information on configuring product profiles, see [MCP permissions](https://d
      </tr>
      <tr>
       <td role="rowheader">[!UICONTROL Scopes]</td>
-      <td>Enter the exact list of scopes that is shown for the Server-to-Server credential in the Adobe Developer Console. Copy the scopes from the credential.</td>
+      <td><p>Enter the exact list of scopes that is shown for the Server-to-Server credential in the Adobe Developer Console. Copy the scopes from the credential. Do not use scopes from an old user-OAuth integration.</p><p>The technical account needs a CJA API product profile with MCP Read-only Access, or MCP Full Access for creating and updating, plus the underlying CJA permissions.</p></td>
      </tr>
     </tbody>
    </table>
@@ -108,8 +117,6 @@ This connection does not use a browser sign-in. You do not need to configure a r
 Creating a connection checks authentication and initializes the connection to the MCP server. It does not run an analytics report or call an AI provider. A successful connection does not prove that a particular tool or data view is authorized for the technical account.
 
 Never put client secrets, access tokens, or AI provider keys in prompts, scenario input text, or screenshots.
-
-<!-- BECKY CHECK ME: The handoff says the labels Client ID, Client Secret, IMS organization ID, and Scopes reflect a requested follow-up to version 1.0.1 that was not yet deployed. Confirm the connection type name and the four field labels in the live UI. Also confirm whether customers see a Common data field in the connection dialog (the handoff says to enter {} there), and add it if so. -->
 
 ## Adobe Customer Journey Analytics MCP module and its fields
 
@@ -125,36 +132,12 @@ Currently, there is only one module in the Adobe Customer Journey Analytics MCP 
 
 This module sends a natural-language prompt to Customer Journey Analytics, and returns the answer. An AI model uses the tools that you select to carry out the request.
 
-This module is not interactive. It does not work like a chat session that asks you to approve a write operation before it runs. If your business process requires approval, build the approval into your scenario before a step that can write.
+This module is not interactive. It does not work like a chat session that asks you to approve a write operation before it runs. If your business process requires approval, build the approval into your scenario before a step that can write or modify your data.
 
 <table style="table-layout:auto"> 
  <col/>
  <col/>
  <tbody>
-  <tr>
-   <td role="rowheader">[!UICONTROL Connection]</td>
-   <td><p>For instructions about connecting your Customer Journey Analytics account to Workfront Fusion, see <a href="#connect-adobe-customer-journey-analytics-mcp-to-workfront-fusion" class="MCXref xref">Connect Adobe Customer Journey Analytics MCP to Workfront Fusion</a> in this article.</p><p>When you select a connection, the module loads the tool fields.</p></td>
-  </tr>
-  <tr>
-   <td role="rowheader">[!UICONTROL Read-only tools]</td>
-   <td><p>Select the read-only tools that the prompt can use. A count of the tools that you selected appears in the field label.</p></td>
-  </tr>
-  <tr>
-   <td role="rowheader">[!UICONTROL Write tools]</td>
-   <td><p>Select the tools that the prompt can use to change something, such as to create or update a component. Select only the tools that are necessary. A count of the tools that you selected appears in the field label.</p></td>
-  </tr>
-  <tr>
-   <td role="rowheader">[!UICONTROL Tools with unknown permissions]</td>
-   <td><p>This field appears when some tools do not have a recognized read-only annotation. Review these tools before you enable them.</p></td>
-  </tr>
-  <tr>
-   <td role="rowheader">[!UICONTROL Enter your prompt]</td>
-   <td><p>Enter or map the question or operation that you want the AI to carry out. The prompt can be up to 10,000 JavaScript string units. Some characters, including some emoji, count as two.</p></td>
-  </tr>
-  <tr>
-   <td role="rowheader">[!UICONTROL Data view ID]</td>
-   <td><p>Optional. Enter or map the ID of a data view. The module tells the AI model to use this ID in the tools that need it. This does not restrict which data the connection can access. Access is controlled by CJA.</p></td>
-  </tr>
   <tr>
    <td role="rowheader">[!UICONTROL LLM key] <i>(Optional, advanced)</i></td>
    <td>
@@ -166,12 +149,34 @@ This module is not interactive. It does not work like a chat session that asks y
     <p>CJA credentials do not authenticate with the AI provider. If no provider is configured, the module returns an error. Processing a prompt can incur charges from your AI provider.</p>
    </td>
   </tr>
+  <tr>
+   <td role="rowheader">[!UICONTROL Connection]</td>
+   <td><p>For instructions about connecting your Customer Journey Analytics account to Workfront Fusion, see <a href="#connect-adobe-customer-journey-analytics-mcp-to-workfront-fusion" class="MCXref xref">Connect Adobe Customer Journey Analytics MCP to Workfront Fusion</a> in this article.</p><p>When you select a connection, the module loads the tool fields.</p></td>
+  </tr>
+  <tr>
+   <td role="rowheader">[!UICONTROL Read-only tools (server hint)]</td>
+   <td><p>Select the read-only tools that the prompt can use. The number of tools that are available appears in the field label. To select all of them, select **[!UICONTROL Select all]**.</p></td>
+  </tr>
+  <tr>
+   <td role="rowheader">[!UICONTROL Write tools (server hint)]</td>
+   <td><p>Select the tools that the prompt can use to change something, such as to create or update a component. Select only the tools that are necessary. The number of tools that are available appears in the field label. To select all of them, select **[!UICONTROL Select all]**.</p></td>
+  </tr>
+  <tr>
+   <td role="rowheader">[!UICONTROL Tools with unknown permissions]</td>
+   <td><p>This field appears only when some tools do not have a recognized read-only annotation. Review these tools before you enable them.</p></td>
+  </tr>
+  <tr>
+   <td role="rowheader">[!UICONTROL Enter your prompt]</td>
+   <td><p>Enter or map the question or operation that you want the AI to carry out. The prompt can be up to 10,000 JavaScript string units. Some characters, including some emoji, count as two.</p></td>
+  </tr>
+  <tr>
+   <td role="rowheader">[!UICONTROL Data view ID]</td>
+   <td><p>Optional. Enter or map the ID of a data view. The module tells the AI model to use this ID in the tools that need it. This does not restrict which data the connection can access. Access is controlled by CJA.</p></td>
+  </tr>
  </tbody>
 </table>
 
-<!-- BECKY CHECK ME: The handoff labels the tool fields "Read-only tools (server hint)" and "Write tools (server hint)", and the prompt field "Enter your prompt". Confirm the exact labels in the live UI. Also confirm what to tell customers about Adobe Managed AI, which is configured by an administrator in app Common data (gateway URL and API key). Those settings are omitted here as administrator-only. -->
-
-#### How tool selection works
+#### Tool selection
 
 * The AI model can use only the tools that you select. If you select no tools, the model has no tools. It does not mean that all tools are allowed.
 * Mentioning a tool in the prompt does not enable it.
@@ -314,4 +319,3 @@ Use explicit dates, and a period that you know contains data.
 * Tool execution depends on the AI provider and model, the tool schemas, your permissions, and your data. The number of tool calls, the time, and the token cost vary.
 * Write workflows run automatically. Workfront Fusion does not provide a general approval step or a rollback.
 
-<!-- BECKY CHECK ME: The handoff says that live create and update operations, all tool combinations, and every AI provider have not been verified. Only a read-only scenario was demonstrated. Confirm whether the Write tools field, and the write-related guidance in this article, should be published in the first release. The handoff also says to capture screenshots of the connection and module from the target Fusion environment, with secrets and customer data removed. -->

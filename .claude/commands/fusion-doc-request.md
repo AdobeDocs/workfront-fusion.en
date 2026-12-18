@@ -57,6 +57,7 @@ Find the relevant existing article(s) in this repo (grep for related module name
   Check both explicitly and confirm the new entry sits in the same list, at the same nesting level, as its closest sibling articles in each file - don't assume adding it to one covers the other.
 * Leave the doc changes uncommitted on the branch. Never run `git commit` or `git add`, even if asked mid-task to "finish up" - the user commits after reviewing the changes.
 * Existing articles in this repo use CRLF line endings. When editing one, preserve CRLF. The `Edit` tool can fail to match multi-line text in CRLF files, so make the change with a script (for example Python, reading and writing bytes and converting `\n` to `\r\n`) and confirm afterward with `git diff --ignore-cr-at-eol --stat` that only the intended lines changed.
+* Write every table row and field description so that it stands on its own. Readers may not read the rest of the article, so don't use references such as "that credential", "the above", or "as described earlier". Either repeat the thing, for example "the Adobe Developer Console Server-to-Server credential", or point to it with a link, for example "As described in [Section name](link)".
 * If the user shares a screenshot of the UI, such as a connection dialog, use it to confirm exact labels and fields and to resolve open `BECKY CHECK ME` flags. It is reference material only and does not go into the article.
 
 ## Step 4: Create the Workfront task
