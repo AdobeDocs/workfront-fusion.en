@@ -67,9 +67,13 @@ For information on Adobe Workfront Fusion licenses, see [Adobe Workfront Fusion 
 
 To use Veeva Vault modules, you must have a Veeva Vault account.
 
-## Connect Veeva Vault to Workfront Fusion  
+## Create and manage Veeva Vault connections {#connect-veeva-vault-to-workfront-fusion}
 
-You can create a connection to your Veeva Vault account directly from inside a Veeva Vault module.
+You can create a connection to your Veeva Vault account directly from inside a Veeva Vault module. You can edit the connection after you create it.
+
+* [Connect to Veeva Vault using a username and password](#connect-to-veeva-vault-using-a-username-and-password)
+* [Connect to Veeva Vault using OAuth2 authentication](#connect-to-veeva-vault-using-oauth2-authentication)
+* [Edit a Veeva Vault connection](#edit-a-veeva-vault-connection)
 
 When creating a connection, you can select whether to use a password, or whether to use OAuth2 authentication. There are two OAuth2 connection types. One uses the Client Credentials grant type, and the other uses the Authorization Code grant type.
 
@@ -184,6 +188,22 @@ The fields are the same for both connection types.
 
 1. Click **[!UICONTROL Continue]** to create the connection and go back to the module.
 
+
+### Edit a Veeva Vault connection
+
+You can change the settings of an existing Veeva Vault connection without creating a new connection. Your scenarios keep using the same connection.
+
+| Connection type | Fields you can edit | How the new values are checked |
+| --- | --- | --- |
+| Veeva Username Password | Username, Password, Vault DNS | Signs in to Vault with the new values. No sign-in window opens. |
+| Veeva Oauth 2 | Client ID, Client Secret, Profile ID, Vault DNS. Advanced: session expiration time (minutes) | Requests a new session with the new values. No sign-in window opens. |
+| Veeva Oauth 2 (authorization code) | Client ID, Client Secret, Profile ID, Vault DNS. Advanced: session expiration time (minutes) | Opens a sign-in window, where you sign in to your identity provider with the new settings. |
+
+>[!NOTE]
+>
+>The Veeva Password and Veeva Client Secret fields are always empty in the edit form. You must enter them again, even if you are changing something else.
+
+For the steps to edit a connection, see [Edit a connection](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) in the article Manage connections.
 
 ## Veeva Vault modules and their fields
 
