@@ -16,6 +16,10 @@ feature_v2:
 
 The Fusion Insights Dashboard allows you to quickly see which scenarios are running the most, where delays are occurring, and how effectively your worker pools are operating. This provides real-time visibility into execution volumes, queue depth, pool utilization, and scenario-level performance.
 
+Insights is the default landing page for Workfront Fusion. When you open Workfront Fusion, you land on Insights. You can still reach every other area from the left navigation.
+
+<!-- BECKY CHECK ME: The request says Insights is the landing page for all Fusion users. The Access requirements table below says you must be a Workfront Fusion administrator for your organization. Confirm what access requirements should say now, and confirm that the widgets and the Performance widget access rules in this article are unchanged for users who are not administrators. -->
+
 ## Access requirements
 
 +++ Expand to view access requirements for the functionality in this article.
@@ -146,7 +150,7 @@ You can open the Fusion Insights Dashboard from the left navigation to view exec
 
 1. In Fusion, click **Insights** in the left navigation.
   
-   The Dashboard opens.
+   The Dashboard opens. Insights also opens automatically when you open Workfront Fusion.
 
 1. To view data for a specific point in time, hover over a dashboard and adjust your cursor to be over the point in time you want to view.
 
@@ -194,9 +198,21 @@ You can choose which widgets appear on the Insights dashboard, and in what order
 
    A dashed placeholder and a drop bar show where the card will land.
 
-Your choices are saved per browser. Widgets that are added in later releases appear in the panel automatically.
+Widgets that are added in later releases appear in the panel automatically.
 
 If you remove all of the widgets, the page displays a "No widgets on this page" message.
+
+### Change the background
+
+The top of the Insights dashboard, which shows "Welcome to Adobe Workfront Fusion" followed by your name, can use one of eight gradient backgrounds.
+
+1. In the left navigation, click **Insights** ![Insights icon](assets/insights-icon.png).
+1. Click **[!UICONTROL Customize]** in the upper-right corner of the screen.
+1. In the **[!UICONTROL Background]** section, select the tile for the background you want.
+
+   The background changes immediately.
+
+Your background is saved to your profile, so it follows you across sessions and devices. Each user sets their own background, and your choice does not change the background that other users see.
 
 ## Refresh the Insights dashboard
 
@@ -209,9 +225,9 @@ To reload the data of every widget, click the **[!UICONTROL Refresh]** icon ![Re
 
 ## Take the Insights tour
 
-The first time you open the Insights dashboard, a welcome dialog gives you the option to start a tour or skip it.
+The first time you open the Insights dashboard, a welcome dialog gives you the option to start a tour or skip it. Because Insights is now the first page that opens in Workfront Fusion, this is usually the first page you see.
 
-The tour highlights each widget, in your saved order, as well as the **[!UICONTROL Customize]** button and panel, the **[!UICONTROL Refresh]** button, and the **[!UICONTROL Replay tour]** button in the title bar.
+The tour highlights each widget, in your saved order, as well as the **[!UICONTROL Customize]** button and panel, including the background tiles, the **[!UICONTROL Refresh]** button, and the **[!UICONTROL Replay tour]** button in the title bar.
 
 To restart the tour at any time, click the tour information icon ![information icon](assets/insights-tour-information.png) in the title bar.
 

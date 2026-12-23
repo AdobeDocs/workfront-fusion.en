@@ -68,7 +68,7 @@ For more detail about the information in this table, see [Access requirements in
 
 ## View and manage teams from the Teams area
 
-1. In the left navigation, click **Org overview** in the upper-left corner of the screen.
+1. In the left navigation, click **Org overview**.
 1. Select the **Teams** tab.
 
    The Teams list opens.
