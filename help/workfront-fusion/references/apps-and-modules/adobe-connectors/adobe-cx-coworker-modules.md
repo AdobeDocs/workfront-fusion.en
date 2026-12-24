@@ -58,7 +58,7 @@ Sign in with an Adobe account that has access to Coworker and any services neede
 
 To create a connection:
 
-1. In the Adobe Fusion MCP module, click **[!UICONTROL Add]** next to the **Connection** field.
+1. In the Adobe CX Enterprise Coworker module, click **[!UICONTROL Add]** next to the **Connection** field.
 1. Fill in the following fields:
 
    <table style="table-layout:auto">
@@ -85,16 +85,6 @@ To create a connection:
           <p>Select whether you are connecting to a service account or a personal account.</p>
         </td>
       </tr>
-      <tr>
-        <td role="rowheader">Client ID</td>
-        <td>
-          <p>Enter or map an optional override for this connection. Otherwise, use this account type's platform-managed clientId. Register the displayed Fusion callback URL for the dedicated Coworker account..</p>
-        </td>
-      <tr>
-        <td role="rowheader">Client secret</td>
-        <td>
-          <p>Enter or map an optional override for this connection. Otherwise use this account type's platform-managed clientSecret. Use credentials issued for the configured IMS environment.</p>
-        </td>
     </tbody>
    </table>
 

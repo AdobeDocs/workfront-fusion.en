@@ -15,7 +15,7 @@ feature_v2:
 ---
 # Add notes to a scenario
 
-We recommend the optional but useful practice of adding notes to your scenario. Notes are attached to individual modules, and are displayed in the scenario editor. You can toggle notes on and off, and can add multiple notes to a module.
+We recommend the optional but useful practice of adding notes to your scenario. Notes are attached to individual modules, and are displayed in the scenario editor. You can toggle notes on and off, and can add one note to a module.
 
 ## Access requirements
 
@@ -56,7 +56,7 @@ For more detail about the information in this table, see [Access requirements in
 1. Right-click a Workfront module, then click **[!UICONTROL Add a note]**.
 1. In the note that appears, click the Edit icon ![Edit icon](assets/edit-note.png).
 1. Enter the text of your note.
-1. Click **Done** to save the note.
+1. Click **Save** to save the note.
 1. Drag the note to the desired location on the Scenario editor.
 
      After you add a note to a scenario, a blue dot displays on the **[!UICONTROL Notes]** icon ![Notes icon with dot](assets/notes-icon-w-dot.png) at the bottom of the scenario editor.
@@ -78,7 +78,7 @@ For more information about the new Scenario Designer, see [Use the scenario edit
 1. Click anywhere on the scenario to enter the scenario editor.
 1. Right-click an empty spot on the canvas, then click **[!UICONTROL Add a note]**.
 1. In the note that appears, click the Edit icon.
-1. Enter the text of your note, then click away from the note. The note saves automatically.
+1. Enter the text of your note, then click **Save**.
 1. (Optional) To move the note, drag it to a new location.
 1. (Optional) To change the note, click the Edit icon, then change the text.
 1. (Optional) To remove the note, click the X on the note.

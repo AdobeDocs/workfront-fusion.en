@@ -86,10 +86,14 @@ Changes to the Notifications options list are saved automatically.
 
 ## Set scenario-level notification settings
 
+>[!NOTE]
+>
+>Scenario-level notification checkboxes (**Notify on warning**, **Notify on error**, and **Notify when scenario is disabled**) are not available in Scenario settings for organizations using the Adobe Unified Shell (where **Show advanced settings** only displays **Number of consecutive errors**).
+
 Notification setting for individual scenarios are set in that scenario's Scenario settings panel.
 
 1. Click the **[!UICONTROL Scenarios]** tab in the left panel.
-1. Select the scenario where you want to add a filter.
+1. Select the scenario where you want to adjust notification settings.
 1. Click anywhere on the scenario to enter the Scenario editor.
 1. Click the [!UICONTROL Scenario settings] icon ![Scenario settings icon](assets/scenario-settings-icon.png) at the bottom of your scenario.
 1. In the Scenario Settings panel, click **Show advanced settings** at the bottom of the panel.

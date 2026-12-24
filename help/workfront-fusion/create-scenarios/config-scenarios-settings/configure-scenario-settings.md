@@ -226,6 +226,10 @@ For more information on errors, see [Error types](/help/workfront-fusion/referen
 
 ### Notify on warning / Notify on error / Notify when scenario is disabled
 
+>[!NOTE]
+>
+>These scenario-level notification checkboxes are not available in Scenario settings in the new Scenario Designer. Manage notification settings at the team level instead.
+
 To set a scenario-level override for a notification type, check or uncheck the box next to the notification type. 
 
 For information on notification settings, including scenario-level overrides, see [Set notification options](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/set-up-orgs-teams-and-users/set-team-notification-options.md).

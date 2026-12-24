@@ -65,12 +65,9 @@ For more detail about the information in this table, see [Access requirements in
 1. (Optional) To compare changes between two versions, click **View changes** for that version.
 
    For details and instructions for comparing versions, see [Compare scenario versions](#compare-scenario-versions) in this article.
-1. (Optional) To restore the version, click **Restore** on the line for that version
+1. (Optional) To restore a previous version, click **View changes** for that version, then click **Revert to selected version**.
 
-
-   >[!NOTE]
-   >
-   >The restored version of the scenario is not automatically saved. If you want to save the restored version of the scenario, you must save it manually.
+   For details, see [Compare scenario versions](#compare-scenario-versions) in this article.
 
 
 

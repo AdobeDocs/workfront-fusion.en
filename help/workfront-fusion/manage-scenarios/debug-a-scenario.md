@@ -85,6 +85,10 @@ If you use Fusion in the Adobe Unified Shell, or have updated to the new Fusion 
 
 ### Access the Devtool in the new experience
 
+>[!NOTE]
+>
+>The **DevTool** option in the Controls three-dot menu and **Open Devtool** in the empty-canvas right-click menu are not currently available in all environments. If you do not see these options, switch to the classic experience to access the DevTool.
+
 1. Go to the Scenario editor for the scenario you want to debug.
 
    To locate the Scenario editor, see [The scenario editor](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md).

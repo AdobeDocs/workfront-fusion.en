@@ -62,5 +62,5 @@ To delete scenario elements:
 
    For example, if you want to delete a scenario, click **[!UICONTROL Scenario]** in the left panel.
 
-1. Click the down arrow to the right of the item you want to delete, then click **[!UICONTROL Delete]**.
-1. Click **[!UICONTROL Really]** to confirm.
+1. For scenarios, select the checkbox next to the scenario you want to delete, then click **[!UICONTROL Delete]** in the **[!UICONTROL Selection actions]** toolbar at the bottom of the screen. For other element types, click the down arrow to the right of the item you want to delete, then click **[!UICONTROL Delete]**.
+1. Confirm the deletion when prompted.

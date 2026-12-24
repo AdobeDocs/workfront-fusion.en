@@ -61,9 +61,12 @@ For more detail about the information in this table, see [Access requirements in
 
 Adobe Workfront Fusion administrators can view and update user roles for an organization.
 
-1. While logged in as a Workfront Fusion administrator, select **[!UICONTROL All users]** in the left navigation.
-1. Click **[!UICONTROL Details]** in the row of the user that you want to view.
-1. (Optional) To update the role of the user in an organization, click the dropdown in the **[!DNL Role]** column in the row of the organization where you want to change the user's role, then select the new role.
+1. While logged in as a Workfront Fusion administrator, select **[!UICONTROL Org overview]** in the left navigation.
+1. Select the **[!UICONTROL Users]** tab to view each user's organization role in the **[!DNL Role]** column.
+
+>[!NOTE]
+>
+>For organizations managed in the Adobe Admin Console, organization roles are read-only in Workfront Fusion and must be updated in the Adobe Admin Console.
 
 ### Considerations when adding or changing organization Owners
 
@@ -77,7 +80,7 @@ When assigning a user to or from an Owner role, consider the following.
 * If there is only one Owner, that Owner cannot be deleted if there are other users in the organization.
 * When an Admin is assigned an Owner role, they automatically become Admin in all teams within the org.
 * When an Owner is assigned to another role, that user automatically becomes a Team Member in all teams.
-* When a new team is created, all Owners are automatically assigned as Team Admins.
+* When a new team is created, all organization Owners automatically have access to the team through the organization (displayed as **Organization owner** in the team's Users table).
 
 ## View or edit user roles for a team
 
@@ -87,8 +90,7 @@ Adobe Workfront Fusion administrators and team administrators can view and updat
 >
 >In addition to the predefined roles, a team can have custom roles. For information about creating and managing custom roles, see [View and manage team roles](/help/workfront-fusion/set-up-and-manage-workfront-fusion/set-up-and-manage-orgs-and-teams/manage-users-and-teams/view-and-manage-team-roles.md).
 
-1. While logged in as a Workfront Fusion administrator, select **[!UICONTROL All users]** in the left navigation.
-1. Click **[!UICONTROL Details]** in the row of the user that you want to view.
-1. Click the Teams icon in the **[!DNL Role]** column in the row of the organization that contains the team where you want to view or edit the user's role.
-1. (Optional) To update the role of the user in a team, click the dropdown in the **[!DNL Role]** column in the row of the team where you want to change the user's role, then select the new role.
+1. While logged in as a Workfront Fusion administrator or team administrator, select the team you want to manage, then select **[!UICONTROL Team overview]** in the left navigation.
+1. Select the **[!UICONTROL Users]** tab.
+1. (Optional) To update the role of a user in the team, click the dropdown in the **[!DNL Role]** column in the row of that user, then select the new role.
 

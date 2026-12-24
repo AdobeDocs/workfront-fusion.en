@@ -127,7 +127,7 @@ You can filter the execution history to view only executions with the specified 
 1. In the [!UICONTROL filter] dialog, enter the values that you want to filter by.
 1. Click **[!UICONTROL Save]**.
 
-The filter icon is orange in columns with an active filter.
+The filter icon is blue in columns with an active filter.
 
 <!--
 don't see how to do this

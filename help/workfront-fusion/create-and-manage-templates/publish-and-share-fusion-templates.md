@@ -69,14 +69,8 @@ After you have published a template, you can share it.
 1. In the left navigation panel, click **[!UICONTROL Templates]**.
 1. Click the **[!UICONTROL Team templates]** tab.
 1. Click on the name of the template you want to share to open the template.
-1. Click on the **Published** tab to open that version of the template.
-1. (Conditional) If you want a shareable link, click **[!UICONTROL Share public link]**.
-
-   >[!NOTE]
-   >
-   >Although you can share this link, the template itself stays in the [!UICONTROL Team templates] tab and is not public.
-
-1. (Conditional) If you want the template to become public, send it to your administrator for approval by clicking **[!UICONTROL Request Approval]**.
+1. Click on the **Published (team)** tab to open that version of the template.
+1. (Conditional) If you want the template to become public, send it to your administrator for approval by clicking **[!UICONTROL Request approval]**.
 
    >[!NOTE]
    >
@@ -91,8 +85,8 @@ Fusion saves the different versions (Private, Published, and Approved) in differ
 The following statuses are available:
 
 * **[!UICONTROL Private]**: This template is visible only for the template author and their team.
-* **[!UICONTROL Published]**: This template is visible only for the template author and their team. You can send published templates for approval and copy a shareable link.
-* **[!UICONTROL Approved]**: This template is visible for all Workfront Fusion users in the [!UICONTROL Public templates] tab. You can copy a shareable link by clicking [!UICONTROL Options] in the upper-right corner of the screen.
+* **[!UICONTROL Published (team)]**: This template is visible only for the template author and their team. You can send published templates for approval.
+* **[!UICONTROL Approved]**: This template is visible for all Workfront Fusion users in the [!UICONTROL Public templates] tab.
 
 <!--
 You can also check the status from the [!UICONTROL Team templates] tab. If a template is published, it will have an icon to the right of the template name.

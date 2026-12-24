@@ -79,7 +79,7 @@ In the Templates area, you can view available templates, the applications they i
      </tr> 
     </tbody> 
    </table>
-1. (Optional) To search for a specific application or name, begin typing in the Search for app or name box, then select the term when it appears in the dropdown.
+1. (Optional) To search for a specific application or name, begin typing in the **[!UICONTROL Search templates]** box to filter the templates list.
 1. (Optional) Filter for a specific category of use case by clicking the category in the By Category section on the right.
 1. (Optional) View the scenario template's structure by hovering over the template's card.
 1. Click on the template that you want to use to create a scenario.

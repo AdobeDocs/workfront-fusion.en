@@ -125,14 +125,9 @@ You can copy an existing filter and paste it elsewhere in the scenario.
 
 ### Copy a filter in the new experience (Recommended)
 
-1. Click the **[!UICONTROL Scenarios]** tab in the left panel.
-1. Select the scenario where you want to add a filter.
-1. Click anywhere on the scenario to enter the Scenario editor.
-1. Right-click the path between modules where the filter is located.
-1. Select **Copy filter**.
-1. Right-click the path between modules where you want to paste the filter.
-1. Select **Paste filter**.
-1. (Optional) To adjust the filter, click the filter icon or label, and enter values as described in [Add a filter between two modules in the new experience](#add-a-filter-between-two-modules-in-the-new-experience-recommended) in this article.
+>[!NOTE]
+>
+>Right-clicking a path between modules in the new experience currently shows only **Set up a filter**, **Unlink**, **Add a router**, **Add a module**, and **Add a note** (**Copy filter** and **Paste filter** are not available in this context menu). To copy a filter without copying modules, use the **[!UICONTROL Copy Filter]** tool in the Fusion DevTool (see [Debug a scenario](/help/workfront-fusion/manage-scenarios/debug-a-scenario.md#copy-filter)) or switch to the classic experience.
 
 ### Copy a filter in the classic experience
 

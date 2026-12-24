@@ -60,7 +60,9 @@ For more detail about the information in this table, see [Access requirements in
 
 Adobe Workfront Fusion administrators can view and update user details.
 
-1. While logged in as a Workfront Fusion administrator, select **[!UICONTROL All users]** in the left navigation.
-1. Click **[!UICONTROL Details]** in the row of the user that you want to view.
-1. (Optional) To update the user's details, click **[!UICONTROL Options]** in the upper-right corner of the screen, then select **[!UICONTROL Change Details]**.
-1. Edit the details, then click **Save**.
+1. While logged in as a Workfront Fusion administrator, select **[!UICONTROL Org overview]** in the left navigation.
+1. Select the **[!UICONTROL Users]** tab to view the list of users in your organization.
+
+>[!NOTE]
+>
+>For organizations managed in the Adobe Admin Console, user details cannot be edited from the **[!UICONTROL Users]** tab in Workfront Fusion. Manage organization users in the Adobe Admin Console, or update your own profile details by selecting **[!UICONTROL Fusion Profile]** > **[!UICONTROL Change details]** from your profile menu.
